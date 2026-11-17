@@ -24,8 +24,8 @@ fitted \code{underdisp} model, e.g.
 
 \item{k}{Number of folds (default 5).}
 
-\item{kmax}{Highest count to evaluate; if \code{NULL}, taken from a fit on the full
-data (one extra fit).}
+\item{kmax}{Highest count in the RPS's sum, as in \code{\link[=score]{score()}}: \code{NULL} (the
+default) sums over the whole support, and a number stops the sum there.}
 
 \item{folds}{Optional integer vector of length \code{nrow(data)} giving a fixed
 fold assignment (so two models can be scored on identical folds). If \code{NULL},

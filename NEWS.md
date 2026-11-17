@@ -1,3 +1,80 @@
+# underdisp (development version)
+
+## Changes to results
+
+* The ranked probability score of `score()`, `cv_score()`, `compare_models()`
+  and `compare_dispersion()` is now summed over the whole support, which makes
+  it the continuous ranked probability score of a count forecast (Gneiting and
+  Raftery 2007). Earlier versions stopped the sum at the largest observed
+  count and so left out the forecast's probability beyond it. The omission
+  was small and favoured models with a heavy upper tail: 1.72879 against
+  1.72880 for a negative binomial fit to counts up to 23. `kmax` set to the
+  largest count gives the earlier sum. The log score is unchanged.
+* `cv_score()` no longer fits the full data to find the largest count when
+  `kmax` is `NULL`, so it makes one fit fewer. A held-out count above a given
+  `kmax` now raises the sum to that count, as in `score()`; before, such a
+  count was scored at `kmax`. When a `fitfun` fails on every fold and `kmax`
+  is `NULL`, the result has no scored rows, where the fit to the full data
+  stopped with an error before. A fold's warning now carries the error of
+  its failed fit.
+
+## New features
+
+* `formula()`, `terms()`, `model.frame()` and `model.matrix()` methods for
+  every fit class, so that `update()` and packages that work from these
+  methods can use a fit. For a two-part fit, `model = "participation"`
+  (hurdles) or `model = "zero"` (zero-inflated mixtures) gives the second
+  equation. See `?model_methods`.
+* Methods for the marginaleffects package (`get_coef()`, `set_coef()`,
+  `get_vcov()`, `get_predict()`) for every fit class, so that
+  `predictions()`, `comparisons()`, `slopes()` and their averages work on a
+  fit. The parameter vector holds every equation's coefficients and the
+  dispersion parameter, so the delta method carries the dispersion
+  parameter, and an estimate equals the one `ame()` and `predict()` give. A
+  bootstrap fit (`cpb()`, `gec()` and their two-part models with
+  `se = "bootstrap"`) uses the covariance of its stored draws. A fit with
+  concentrated unit effects gets estimates without standard errors, and a
+  CPB fit on the floor support is refused. See `?marginaleffects_methods`.
+* `estfun()` and `bread()` methods for `count_reg()` and `zi_count()` fits,
+  so that the covariance functions of the sandwich package (`sandwich()`,
+  `vcovHC()`, `vcovCL()`) work on a fit. See `?sandwich_methods`.
+* `count_reg(family = "poisson", fe = )` is fitted by iteratively reweighted
+  least squares with a closed-form covariance, in about the time of `glm()`
+  (0.1 s against 17 s at 120 units of 6 periods). The estimates and standard
+  errors agree with the earlier search to its tolerance. Clustering by the
+  fixed-effects unit now gives a message, not a warning.
+* `count_reg()` checks that the estimates of the count equation exist
+  (Santos Silva and Tenreyro 2010): a covariate, or a combination of
+  covariates, that is zero on every row with a positive count and of one
+  sign on rows with a zero count gives a warning naming the terms, and
+  `$separation` holds the separated rows. A fixed-effects unit with no
+  positive count is recorded there without a warning.
+* `screen_sensitivity()` takes a `ud_screen()` result and asks how far below
+  one a misspecified mean alone could put the at-risk statistic: it searches
+  three- and four-point designs for the deepest probability limit of the
+  statistic under an equidispersed truth with rates in the fitted range, and
+  again with the share of ones matched to the data, and validates each
+  design by simulation. `ud_screen()` stores the fitted rate range and the
+  share of ones it needs.
+* `ceiling_influence()` lists the cases that bind a CPB fit's ceiling (their
+  count is the largest the ceiling admits) and refits the model without each
+  of them, or without each cluster that holds one, reporting how the
+  dispersion parameter, the coefficients and the largest ceiling move.
+* `screen_influence()` recomputes the at-risk statistic of `ud_screen()`
+  without each case, or without each cluster (a country, a legislator),
+  and reports how far the statistic moves and whether any single omission
+  changes the verdict. It also splits the statistic into the shares of the
+  cases or clusters, which needs no refit.
+* `wald_test()` tests jointly that the coefficients of a set of terms are
+  zero, for every fit class, from the fit's own covariance (the covariance
+  of the stored draws for a bootstrap fit). `anova()` gives likelihood-ratio
+  tests between nested fits of one count family (`count_reg()`,
+  `zi_count()`, `hurdle_count()`) and between nested `cpb()` fits on King's
+  support. A restriction on the CPB's coefficients moves the support, so
+  its chi-squared reference rests on a simulation study of the test's size
+  (18 designs, 1,000 replications each): 5.1 percent rejections at the 5
+  percent level with one coefficient tested, 4.9 percent with two.
+
 # underdisp 0.2.1
 
 ## Tests

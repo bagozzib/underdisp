@@ -26,11 +26,14 @@ positive, are impossible (see \code{\link[=compare_models]{compare_models()}}, D
 fit made with an offset reads the rows' offset
 from its own offset column in \code{newdata}, or from \code{offset}.}
 
-\item{kmax}{Highest count to evaluate; defaults to the maximum observed count
-in the fitting data, raised to the maximum held-out count when \code{newdata}
-contains larger values. Predicted probabilities are floored at 1e-12 in
-the log score, so an observation outside a hard-ceiling model's support
-contributes 27.6 to it.}
+\item{kmax}{Highest count in the RPS's sum. The default, \code{NULL}, sums over
+the whole support: the sum runs until no predicted distribution has more
+than 1e-9 of its probability left, and to the ceiling of a CPB. A number
+stops the sum there (raised to the largest scored count if that is
+higher). A warning reports a sum that had to stop early because the
+distributions' tails were too long to tabulate. Predicted probabilities
+are floored at 1e-12 in the log score, so an observation outside a
+hard-ceiling model's support contributes 27.6 to it.}
 
 \item{weights}{Frequency weights for the rows of \code{newdata}: a column name of
 \code{newdata} or a numeric vector with one value per row. The held-out scores
@@ -51,6 +54,15 @@ better for both, and both are proper, so they are the natural way to compare
 the calibration of competing count models.
 }
 \details{
+The RPS of an observation is the sum over the counts k = 0, 1, ... of
+(F(k) - 1(y <= k))^2, with F the predicted distribution function. Summed over
+the whole support, as it is by default, it is the continuous ranked
+probability score of a count forecast (Gneiting and Raftery 2007). Versions
+before 0.3.0 stopped the sum at the largest observed count, which left out
+the forecast's probability beyond it and so favoured a model with a heavy
+upper tail by a small amount; \code{kmax} set to the largest count gives that
+sum. The log score does not depend on \code{kmax}.
+
 By default the scores are computed \strong{in sample} (against the data the model
 was fit to, as means weighted by its frequency weights). Supply \code{newdata} to
 score a fitted model on \strong{held-out}
@@ -64,6 +76,11 @@ set.seed(1)
 y <- rcpb(400, lambda = 3, alpha = 0.5)
 fit <- cpb(y ~ 1, data = data.frame(y = y), truncated = FALSE, se = "none")
 score(fit)
+}
+\references{
+Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring
+rules, prediction, and estimation. \emph{Journal of the American Statistical
+Association} 102(477), 359-378.
 }
 \seealso{
 \code{\link[=cv_score]{cv_score()}}

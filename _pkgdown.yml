@@ -36,6 +36,9 @@ reference:
       - underdisp-package
   - title: Screening and diagnostics
     contents:
+      - screen_sensitivity
+      - ceiling_influence
+      - screen_influence
       - ud_screen
       - compare_dispersion
       - dispersion_test
@@ -74,6 +77,7 @@ reference:
       - vcov.cpb_fe
       - fitted.underdisp
       - residuals.count_reg
+      - model_methods
   - title: Predictions
     contents:
       - predict.cpb
@@ -98,6 +102,8 @@ reference:
       - irr.count
   - title: Model comparison and scoring
     contents:
+      - wald_test
+      - anova.count_reg
       - compare_models
       - score
       - cv_score
@@ -124,6 +130,10 @@ reference:
       - tidy.cpb
       - glance.cpb
       - augment.cpb
+  - title: marginaleffects and sandwich methods
+    contents:
+      - marginaleffects_methods
+      - sandwich_methods
   - title: Data
     contents:
       - peacekeeping

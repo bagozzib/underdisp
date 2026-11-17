@@ -319,12 +319,73 @@
   list(y = as.integer(y), P = P)
 }
 
+## row-wise distribution function of a pmf matrix
+.row_cdf <- function(P) if (ncol(P) == 1L) P else t(apply(P, 1, cumsum))
+
+## internal SINGLE SOURCE for the per-observation scores: the log score and the
+## ranked probability score, sum over k >= 0 of (F(k) - 1{y <= k})^2.
+## `pmf` is a function of the highest count K that returns list(y, P), P the
+## n x (K + 1) predicted-pmf matrix, each row normalized over its FULL support
+## and cut at K (the semantics of .pmf_and_y() and of every family's pvec).
+## `K` is where the sum starts out: the largest observed count, raised to the
+## largest scored count.
+## full = TRUE sums over the whole support. Beyond the largest scored count the
+## indicator is one, so the terms left are (1 - F(k))^2: K is doubled and those
+## terms added until no row has more than `tol` of its probability beyond K.
+## The sum left out for a row is then below tol times the row's expected excess
+## over K. A CPB row ends at its ceiling, where the sum is exact. `cells` caps
+## the pmf matrix (rows times columns); a sum stopped there is reported in
+## `left`, the largest probability any row still has beyond K. A row whose
+## probabilities do not sum to one within `tol` (a family's own truncation of
+## its normalizing sum) stops the doubling once K no longer lowers the
+## shortfall.
+## full = FALSE cuts the sum at K, the rule of versions before 0.3.0.
+.ud_scores <- function(pmf, K, full = TRUE, tol = 1e-9, cells = 2e7) {
+  K <- as.integer(K)
+  pu <- pmf(K)
+  if (max(pu$y) > K) { K <- as.integer(max(pu$y)); pu <- pmf(K) }
+  y <- pu$y; P <- pu$P; n <- length(y)
+  ls_i <- -log(pmax(P[cbind(seq_len(n), y + 1L)], 1e-12))
+  cdf <- .row_cdf(P)
+  ind <- outer(y, 0:K, function(a, b) as.numeric(a <= b))
+  rps_i <- rowSums((cdf - ind)^2)
+  left <- 0
+  if (full) {
+    d <- pmax(1 - cdf[, K + 1L], 0)
+    while (isTRUE(max(d, na.rm = TRUE) > tol)) {
+      K2 <- min(2L * K + 8L, as.integer(cells %/% n) - 1L)
+      if (K2 <= K) { left <- max(d, na.rm = TRUE); break }
+      c2 <- .row_cdf(pmf(K2)$P)[, (K + 2L):(K2 + 1L), drop = FALSE]
+      rps_i <- rps_i + rowSums(pmax(1 - c2, 0)^2)
+      d2 <- pmax(1 - c2[, ncol(c2)], 0)
+      stalled <- isTRUE(max(d2, na.rm = TRUE) > 0.999 * max(d, na.rm = TRUE))
+      K <- K2; d <- d2
+      if (stalled) break
+    }
+  }
+  list(y = y, logscore_i = ls_i, rps_i = rps_i, p0 = P[, 1L], K = K, left = left)
+}
+.ud_scores_warn <- function(s)
+  if (s$left > 0)
+    warning(sprintf(paste0("The ranked probability score is summed to the count %d; a predicted distribution has ",
+                           "probability %.2g beyond it. Pass 'kmax' to set where the sum stops."), s$K, s$left),
+            call. = FALSE)
+
 #' Proper scoring rules for a fitted count model
 #'
 #' Computes the mean logarithmic score and the ranked probability score (RPS) of
 #' a fitted model's predicted distribution against observed counts. Lower is
 #' better for both, and both are proper, so they are the natural way to compare
 #' the calibration of competing count models.
+#'
+#' The RPS of an observation is the sum over the counts k = 0, 1, ... of
+#' (F(k) - 1(y <= k))^2, with F the predicted distribution function. Summed over
+#' the whole support, as it is by default, it is the continuous ranked
+#' probability score of a count forecast (Gneiting and Raftery 2007). Versions
+#' before 0.3.0 stopped the sum at the largest observed count, which left out
+#' the forecast's probability beyond it and so favoured a model with a heavy
+#' upper tail by a small amount; `kmax` set to the largest count gives that
+#' sum. The log score does not depend on `kmax`.
 #'
 #' By default the scores are computed **in sample** (against the data the model
 #' was fit to, as means weighted by its frequency weights). Supply `newdata` to
@@ -351,11 +412,14 @@
 #'   positive, are impossible (see [compare_models()], Degrees of freedom). A
 #'   fit made with an offset reads the rows' offset
 #'   from its own offset column in `newdata`, or from `offset`.
-#' @param kmax Highest count to evaluate; defaults to the maximum observed count
-#'   in the fitting data, raised to the maximum held-out count when `newdata`
-#'   contains larger values. Predicted probabilities are floored at 1e-12 in
-#'   the log score, so an observation outside a hard-ceiling model's support
-#'   contributes 27.6 to it.
+#' @param kmax Highest count in the RPS's sum. The default, `NULL`, sums over
+#'   the whole support: the sum runs until no predicted distribution has more
+#'   than 1e-9 of its probability left, and to the ceiling of a CPB. A number
+#'   stops the sum there (raised to the largest scored count if that is
+#'   higher). A warning reports a sum that had to stop early because the
+#'   distributions' tails were too long to tabulate. Predicted probabilities
+#'   are floored at 1e-12 in the log score, so an observation outside a
+#'   hard-ceiling model's support contributes 27.6 to it.
 #' @param weights Frequency weights for the rows of `newdata`: a column name of
 #'   `newdata` or a numeric vector with one value per row. The held-out scores
 #'   are then weighted means, as the in-sample scores of a weighted fit are.
@@ -364,6 +428,9 @@
 #'   offset was given as a vector needs it here; one given as a column name
 #'   reads that column of `newdata` by default.
 #' @return A named numeric vector `c(logscore, rps)`.
+#' @references Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring
+#'   rules, prediction, and estimation. *Journal of the American Statistical
+#'   Association* 102(477), 359-378.
 #' @seealso [cv_score()]
 #' @examples
 #' set.seed(1)
@@ -376,26 +443,20 @@ score <- function(fit, newdata = NULL, kmax = NULL, weights = NULL, offset = NUL
     stop("'weights' weights the rows of 'newdata'; in sample, the fit's own frequency weights apply.")
   if (!is.null(offset) && is.null(newdata))
     stop("'offset' gives the offset of the rows of 'newdata'; in sample, the fit's own offset applies.")
-  if (is.null(kmax)) kmax <- max(.obs_counts(fit))
-  pu <- if (is.null(newdata)) .pmf_and_y(fit, kmax) else .pmf_and_y_newdata(fit, newdata, kmax, offset)
-  if (max(pu$y) > kmax) {                       # held-out counts above the in-sample maximum
-    kmax <- max(pu$y)
-    pu <- if (is.null(newdata)) .pmf_and_y(fit, kmax) else .pmf_and_y_newdata(fit, newdata, kmax, offset)
-  }
-  y <- pu$y; P <- pu$P
+  full <- is.null(kmax)
+  if (!full) .ud_check_whole(kmax, "kmax", lower = 0)
+  ## the sum starts at the largest observed count (held-out counts above it raise it)
+  s <- .ud_scores(function(K) if (is.null(newdata)) .pmf_and_y(fit, K) else .pmf_and_y_newdata(fit, newdata, K, offset),
+                  if (full) max(.obs_counts(fit)) else kmax, full)
+  .ud_scores_warn(s)
+  y <- s$y
   ## frequency-weighted means: in sample by the fit's own weights, as the
   ## likelihood is; held out by the weights given for the rows of newdata
   w <- if (is.null(newdata)) .ud_fit_w(fit, length(y)) else .ud_weights(weights, newdata, seq_len(nrow(newdata)))
   if (!is.null(w) && length(w) != length(y))
     stop("'weights' must have one value per scored row of 'newdata' (", length(y), ").")
   if (is.null(w)) w <- rep(1, length(y))
-  yk <- pmin(y, kmax)
-  py <- P[cbind(seq_along(y), yk + 1L)]
-  ls <- -sum(w * log(pmax(py, 1e-12))) / sum(w)
-  cdf <- t(apply(P, 1, cumsum))
-  ind <- outer(yk, 0:kmax, function(a, b) as.numeric(a <= b))
-  rps <- sum(w * rowSums((cdf - ind)^2)) / sum(w)
-  c(logscore = ls, rps = rps)
+  c(logscore = sum(w * s$logscore_i) / sum(w), rps = sum(w * s$rps_i) / sum(w))
 }
 
 #' Cross-validated proper scores for a count model
@@ -417,8 +478,8 @@ score <- function(fit, newdata = NULL, kmax = NULL, weights = NULL, offset = NUL
 #'   `function(d) hurdle_cpb(y ~ x, d, participation = ~ z, fe = "unit", se = "none")`.
 #' @param data The full data frame.
 #' @param k Number of folds (default 5).
-#' @param kmax Highest count to evaluate; if `NULL`, taken from a fit on the full
-#'   data (one extra fit).
+#' @param kmax Highest count in the RPS's sum, as in [score()]: `NULL` (the
+#'   default) sums over the whole support, and a number stops the sum there.
 #' @param folds Optional integer vector of length `nrow(data)` giving a fixed
 #'   fold assignment (so two models can be scored on identical folds). If `NULL`,
 #'   folds are drawn at random.
@@ -452,28 +513,29 @@ cv_score <- function(fitfun, data, k = 5, kmax = NULL, folds = NULL, cores = 1L,
     stop("'offset' must be a column name of 'data' or have one value per row.")
   if (is.null(folds)) folds <- sample(rep(seq_len(k), length.out = n))
   if (length(folds) != n) stop("'folds' must have length nrow(data).")
-  if (is.null(kmax)) {
-    f0 <- tryCatch(fitfun(data), error = function(e) stop("fitfun failed on the full data: ", conditionMessage(e)))
-    kmax <- max(.obs_counts(f0))
-  }
+  full <- is.null(kmax)
+  if (!full) .ud_check_whole(kmax, "kmax", lower = 0)
   ls_i <- rps_i <- rep(NA_real_, n)
   one <- function(kk) {
     idx <- which(folds == kk)
-    fit <- tryCatch(fitfun(data[-idx, , drop = FALSE]), error = function(e) NULL)
-    if (is.null(fit)) return(list(idx = idx, msg = paste0("fold ", kk, " fit failed; its rows are dropped.")))
-    pu <- tryCatch(.pmf_and_y_newdata(fit, data[idx, , drop = FALSE], kmax,
-                                      if (is.null(offset) || off_col) offset else offset[idx]),
-                   error = function(e) conditionMessage(e))
-    if (is.character(pu))
-      return(list(idx = idx, msg = paste0("fold ", kk, " scoring failed (", pu, "); its rows are dropped.")))
-    y <- pu$y; P <- pu$P; yk <- pmin(y, kmax)
-    cdf <- t(apply(P, 1, cumsum)); ind <- outer(yk, 0:kmax, function(a, b) as.numeric(a <= b))
-    list(idx = idx, ls = -log(pmax(P[cbind(seq_along(y), yk + 1L)], 1e-12)), rps = rowSums((cdf - ind)^2))
+    fit <- tryCatch(fitfun(data[-idx, , drop = FALSE]), error = function(e) conditionMessage(e))
+    if (is.character(fit))
+      return(list(idx = idx, msg = paste0("fold ", kk, " fit failed (", fit, "); its rows are dropped.")))
+    off_k <- if (is.null(offset) || off_col) offset else offset[idx]
+    s <- tryCatch(.ud_scores(function(K) .pmf_and_y_newdata(fit, data[idx, , drop = FALSE], K, off_k),
+                             if (full) max(.obs_counts(fit)) else kmax, full),
+                  error = function(e) conditionMessage(e))
+    if (is.character(s))
+      return(list(idx = idx, msg = paste0("fold ", kk, " scoring failed (", s, "); its rows are dropped.")))
+    list(idx = idx, ls = s$logscore_i, rps = s$rps_i, K = s$K, left = s$left)
   }
+  left <- list(K = 0L, left = 0)
   for (r in .ud_lapply(sort(unique(folds)), one, cores)) {
     if (!is.null(r$msg)) { warning(r$msg); next }
     ls_i[r$idx] <- r$ls; rps_i[r$idx] <- r$rps
+    if (r$left > left$left) left <- r[c("K", "left")]
   }
+  .ud_scores_warn(left)
   ok <- is.finite(ls_i)
   avg <- function(v) if (is.null(wt)) mean(v[ok]) else sum(wt[ok] * v[ok]) / sum(wt[ok])
   structure(list(logscore = avg(ls_i), rps = avg(rps_i),
