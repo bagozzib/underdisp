@@ -101,6 +101,7 @@ ceiling_influence <- function(object, data, by = NULL, drop = c("binding", "all"
   ceil <- rate / (1 - alpha); top <- .cpb_top(ceil, sup)
   bind <- which(top - y <= slack)
   grp <- if (is.null(by)) seq_len(n) else as.character(data[[by]])
+  if (anyNA(grp)) stop("'by' has missing values on the rows of the fit.", call. = FALSE)
   binding <- data.frame(row = bind, y = y[bind], rate = rate[bind], ceiling = ceil[bind], max_count = top[bind])
   if (!is.null(by)) binding[[by]] <- grp[bind]
   units <- if (drop == "all") unique(grp) else unique(grp[bind])

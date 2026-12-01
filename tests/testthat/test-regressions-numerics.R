@@ -36,11 +36,10 @@ test_that("the GEC support guard refuses instead of renormalizing", {
   expect_error(gec(y ~ x, d, se = "none", max.support = 60), "max.support")
 })
 
-test_that("a matched-family fit that never leaves the infeasible plateau is not converged", {
+test_that("counts beyond the families' mean wall are refused before a fit is tried", {
   ## the family's mean wall is 1e8: counts near 3e8 leave no finite point for the optimizer
   set.seed(5); n <- 60; x <- rnorm(n); d <- data.frame(y = rpois(n, 3e8), x = x)
-  expect_warning(f <- count_reg(y ~ x, d, family = "poisson", se = "none"), "did not converge")
-  expect_false(f$converged); expect_equal(f$loglik, -Inf)
+  expect_error(count_reg(y ~ x, d, family = "poisson", se = "none"), "above 1e8")
 })
 
 test_that("zi_count reaches pscl's optimum and does not depend on a covariate's units (battery)", {

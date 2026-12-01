@@ -20,6 +20,7 @@
 ## the names of the parameters that `terms` (term labels of the count equation) or `coefs` (parameter names) select
 .nt_select <- function(object, theta, terms, coefs) {
   nm <- names(theta)
+  if (!is.null(coefs) && !is.null(terms)) stop("Give 'terms' or 'coefs', not both.", call. = FALSE)
   if (!is.null(coefs)) {
     if (!is.character(coefs) || !all(coefs %in% nm))
       stop("'coefs' must name parameters of the fit: ", paste(nm, collapse = ", "), ".", call. = FALSE)
@@ -27,6 +28,13 @@
   }
   if (is.null(terms) || !is.character(terms)) stop("Give 'terms' (term labels of the count equation) or 'coefs'.", call. = FALSE)
   X <- stats::model.matrix(object); tl <- attr(stats::terms(object), "term.labels"); as <- attr(X, "assign")
+  if (is.null(as)) {                                          # a fixed-effects fit's matrix of covariates: rebuilt from its terms
+    mm <- tryCatch(stats::model.matrix(stats::delete.response(stats::terms(object)), stats::model.frame(object)),
+                   error = function(e) NULL)
+    if (!is.null(mm) && all(colnames(X) %in% colnames(mm))) {
+      k <- match(colnames(X), colnames(mm)); as <- attr(mm, "assign")[k]
+    }
+  }
   if (is.null(as)) stop("The count equation's design matrix does not record its terms; give 'coefs' instead.", call. = FALSE)
   bad <- setdiff(terms, tl)
   if (length(bad)) stop("Not a term of the count equation: ", paste(bad, collapse = ", "), " (its terms: ",
@@ -114,7 +122,16 @@ print.ud_wald <- function(x, digits = 4, ...) {
                                       max.support = f[["max.support"]]) else NULL
   list(class = class(f)[1L], family = f[["family"]], truncated = isTRUE(f[["truncated"]]),
        link = if (is.null(f[["link"]])) NA_character_ else f[["link"]], y = as.numeric(.obs_counts(f)),
-       w = f[["weights"]], cols = cols, cpb = cpb)
+       w = f[["weights"]], cols = cols, cpb = cpb, off = .nt_offset(f),
+       mats = if (inherits(f, "zi_count")) list(count = f[["Xc"]], zero = f[["Zz"]])
+              else if (inherits(f, "hurdle_count")) list(count = NULL, participation = NULL) else list(count = f[["X"]]))
+}
+
+## the offset of a fit's count equation on its estimation rows; 0 when it has none
+.nt_offset <- function(f) {
+  o <- f[["offset"]]; if (is.null(o)) o <- f[["intensity"]][["offset"]]
+  o <- as.numeric(o)
+  if (!length(o) || anyNA(o) || all(o == 0)) 0 else o
 }
 
 .nt_anova <- function(object, ...) {
@@ -131,6 +148,9 @@ print.ud_wald <- function(x, digits = 4, ...) {
       stop("The fits were not made to the same counts (or weights), so their likelihoods cannot be compared.", call. = FALSE)
     if (!isTRUE(all.equal(a$cpb, b$cpb)))
       stop("The CPB fits must share their support, offset and 'max.support' to be nested.", call. = FALSE)
+    if (!isTRUE(all.equal(a$off, b$off)))
+      stop("The fits have different offsets, so they are not nested: a likelihood-ratio test compares fits that ",
+           "differ only in the terms of their equations.", call. = FALSE)
   }
   ll <- vapply(fits, function(f) as.numeric(stats::logLik(f)), 0); df <- vapply(fits, function(f) as.numeric(f[["df"]]), 0)
   o <- order(df, ll); fits <- fits[o]; sg <- sg[o]; ll <- ll[o]; df <- df[o]
@@ -139,6 +159,11 @@ print.ud_wald <- function(x, digits = 4, ...) {
     if (!all(mapply(function(u, v) all(u %in% v), a, b)) || df[k] == df[k - 1L])
       stop("The fits are not nested: each must contain the columns of the one before it in every equation, and add ",
            "at least one.", call. = FALSE)
+    ma <- sg[[k - 1L]]$mats; mb <- sg[[k]]$mats
+    for (e in names(a)) if (is.matrix(ma[[e]]) && is.matrix(mb[[e]]) && nrow(ma[[e]]) == nrow(mb[[e]]) &&
+                            !isTRUE(all.equal(unname(ma[[e]][, a[[e]], drop = FALSE]), unname(mb[[e]][, a[[e]], drop = FALSE]))))
+      stop("The fits are not nested: a term of the same name holds different values in the two fits (the ", e,
+           " equation).", call. = FALSE)
     if (ll[k] < ll[k - 1L] - 1e-6 * max(1, abs(ll[k])))
       warning("A larger fit has a lower log-likelihood than the fit nested in it, so one of them did not reach its ",
               "maximum; the statistic is set to zero.", call. = FALSE)

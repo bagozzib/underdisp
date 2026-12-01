@@ -47,8 +47,13 @@
 #'
 #' `estfun()` and `bread()` methods for [count_reg()] and [zi_count()] fits,
 #' so that the covariance functions of the \pkg{sandwich} package
-#' (`sandwich()`, `vcovHC()`, `vcovCL()`, `vcovBS()` and others that work from
-#' these two methods) can be applied to a fit after it is made.
+#' that work from these two methods (`sandwich()`, `vcovCL()`, `vcovOPG()`,
+#' `vcovPL()`) can be applied to a fit after it is made. `vcovHC()` and
+#' `vcovBS()` are not among them: `vcovHC()` builds its corrections from a
+#' generalized linear model's working residuals and leverages, which a family
+#' with a dispersion parameter does not have (`sandwich()` gives its HC0
+#' covariance, and `se = "robust"` at the fit the same), and `vcovBS()` refits
+#' through a `subset` argument the fitting functions do not take.
 #'
 #' The parameters are the fit's full vector: the coefficients (of both
 #' equations for a zero-inflated fit) and the dispersion parameter on its link

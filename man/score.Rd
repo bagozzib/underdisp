@@ -4,7 +4,17 @@
 \alias{score}
 \title{Proper scoring rules for a fitted count model}
 \usage{
-score(fit, newdata = NULL, kmax = NULL, weights = NULL, offset = NULL)
+score(
+  fit,
+  newdata = NULL,
+  kmax = NULL,
+  weights = NULL,
+  offset = NULL,
+  scores = NULL,
+  event = NULL,
+  level = 0.9,
+  detail = FALSE
+)
 }
 \arguments{
 \item{fit}{A fitted \code{underdisp} count model (\code{cpb}, \code{cpb_fe}, \code{hurdle_cpb},
@@ -13,7 +23,9 @@ score(fit, newdata = NULL, kmax = NULL, weights = NULL, offset = NULL)
 
 \item{newdata}{Optional data frame of held-out observations (including the
 response). When supplied, the fitted model's predicted distribution is
-evaluated on these rows. A fixed-effects unit the fit has not seen, or a
+evaluated on these rows. A row with a missing value in a variable of the
+model (either equation's, a fixed-effects column, the offset or the
+weights) is not scored, and a message gives their number. A fixed-effects unit the fit has not seen, or a
 level of any factor its training rows lack (a held-out block's own units
 or years), enters at the reference unit: the effect, or the dummies'
 average, of the units the data identify, the reference that
@@ -43,9 +55,30 @@ are then weighted means, as the in-sample scores of a weighted fit are.}
 name of \code{newdata} or a numeric vector with one value per row. A fit whose
 offset was given as a vector needs it here; one given as a column name
 reads that column of \code{newdata} by default.}
+
+\item{scores}{Further scores to report after the log score and the RPS, any
+of \code{"ign"}, \code{"crps"}, \code{"dss"}, \code{"brier"} and \code{"interval"}, or \code{"all"}; see
+Further scores. The default, \code{NULL}, reports none.}
+
+\item{event}{An event of the count for the Brier score: \code{"zero"} (a count
+of zero), \code{">= k"} or \code{"> k"} for a whole number k, as in \code{">= 3"}. Choose
+it before looking at the scores.}
+
+\item{level}{Coverage of the central prediction interval for the interval
+score (default 0.9).}
+
+\item{detail}{\code{TRUE} returns the forecast table instead of the mean scores:
+an object of class \code{"ud_forecast"} with one row per scored count (\code{rows}:
+the count, its scores, the mean and variance of its predicted
+distribution, the distribution function below and at the count, and the
+probability of the count), the predicted probabilities of the counts 0 to
+\code{K} (\code{P}), the mean scores (\code{means}, with the mean predictive standard
+deviation \code{sd} as a measure of sharpness), and the number of counts
+outside the model's support (\code{n_outside}).}
 }
 \value{
-A named numeric vector \code{c(logscore, rps)}.
+A named numeric vector \code{c(logscore, rps)}, followed by the scores
+asked for in \code{scores}; with \code{detail = TRUE}, the forecast table.
 }
 \description{
 Computes the mean logarithmic score and the ranked probability score (RPS) of
@@ -71,6 +104,38 @@ log score equals \code{-logLik/n} and does not penalize model complexity, so
 models of different size are better compared on the held-out or
 cross-validated score.
 }
+\section{Further scores}{
+
+For a count y with predicted distribution function F, mean m and variance v:
+\describe{
+\item{\code{ign}}{The ignorance score, the log score in bits (divided by
+log 2).}
+\item{\code{crps}}{The continuous ranked probability score, which for a count
+is the RPS over the whole support; the same number as \code{rps}.}
+\item{\code{dss}}{The Dawid-Sebastiani score, (y - m)^2 / v + log v, which uses
+the forecast's mean and variance only. A predicted distribution with
+all its probability on one count has no finite score; such rows are
+left out of the mean and counted in the attribute \code{n_degenerate}, and
+those among them whose count was another one in \code{n_degenerate_missed}.
+The score does not penalize such a miss, which the log score does, so
+compare two models' means of this score only when neither has one.}
+\item{\code{brier}}{The Brier score of \code{event}, the squared difference between
+the event's predicted probability and whether it occurred.}
+\item{\code{interval}}{The interval score of the central \code{level} interval
+[l, u], with l and u the lower and upper \code{(1 - level) / 2} quantiles
+(the smallest counts whose distribution function reaches them):
+(u - l), plus \code{2 / (1 - level)} times the distance by which the count
+falls outside the interval. It is followed by \code{coverage}, the share of
+counts inside their intervals, and \code{coverage_claimed}, the mean
+probability the forecasts give their own intervals. A central interval
+of a count covers at least \code{level} by construction, so the achieved
+coverage is to be set against the claimed one, not against \code{level}.}
+}
+All are negatively oriented (lower is better) and proper. The further
+scores are for fits on King's support, and are computed from the predicted
+distributions over the whole support, so they are not given with \code{kmax}.
+}
+
 \examples{
 set.seed(1)
 y <- rcpb(400, lambda = 3, alpha = 0.5)
@@ -81,6 +146,12 @@ score(fit)
 Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring
 rules, prediction, and estimation. \emph{Journal of the American Statistical
 Association} 102(477), 359-378.
+
+Dawid, A. P. and Sebastiani, P. (1999). Coherent dispersion criteria for
+optimal experimental design. \emph{The Annals of Statistics} 27(1), 65-81.
+
+Czado, C., Gneiting, T. and Held, L. (2009). Predictive model assessment
+for count data. \emph{Biometrics} 65(4), 1254-1261.
 }
 \seealso{
 \code{\link[=cv_score]{cv_score()}}

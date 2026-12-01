@@ -55,6 +55,19 @@
 
 .ud_me_vcov <- function(model, vcov = NULL, ...) {
   if (isFALSE(vcov)) return(NULL)
+  ## The mean of a CPB, and of a Katz fit below delta = 1, is kinked in its parameters where a ceiling crosses an
+  ## integer, so a delta-method standard error depends on the differencing step (and at alpha-hat = 1 the step
+  ## leaves the parameter space). marginaleffects gets estimates and no standard errors for these fits.
+  kink <- inherits(model, c("cpb", "hurdle_cpb", "zi_cpb")) ||
+    (inherits(model, c("gec", "hurdle_gec", "zi_gec")) && isTRUE(model[["delta"]] < 1))
+  no_se <- function() {
+    .ud_me_check(model)
+    .ud_me_once("me_kink", "underdisp: a CPB fit, or a Katz fit with delta below one, gets estimates but no standard ",
+                "errors from marginaleffects: its mean is kinked in the parameters where a ceiling crosses an integer, ",
+                "so a delta-method standard error depends on the differencing step. ame(), first_difference() and ",
+                "predict(interval = ) give intervals from the fit's bootstrap draws.")
+    return(NULL)
+  }
   p <- .qoi_par(.ud_me_check(model)); nm <- names(p$theta)
   if (is.matrix(vcov)) {
     if (!identical(dim(vcov), c(length(nm), length(nm))))
@@ -63,11 +76,13 @@
     if (is.null(rownames(vcov))) dimnames(vcov) <- list(nm, nm)
     if (!setequal(rownames(vcov), nm)) stop("A 'vcov' matrix must be named as get_coef() names the fit's parameters.",
                                            call. = FALSE)
+    if (kink) return(no_se())
     return(vcov[nm, nm, drop = FALSE])
   }
   if (!is.null(vcov) && !isTRUE(vcov))
     stop("The marginaleffects methods use the fit's own covariance, or a matrix given as 'vcov'; choose the kind ",
          "of standard error when fitting (the 'se' and 'cluster' arguments).", call. = FALSE)
+  if (kink) return(no_se())
   if (.ud_me_own_units(model)) {
     .ud_me_once("me_own", "underdisp: a fit with concentrated unit effects, or zero-equation unit dummies, gets no ",
                 "standard errors from marginaleffects: the fit's bootstrap resamples units, so its draws do not carry ",
@@ -115,14 +130,32 @@
 #'
 #' The covariance is the fit's own. For the count families ([count_reg()],
 #' [hurdle_count()], [zi_count()]) it is the analytic, robust or clustered
-#' covariance chosen at the fit. For a fit whose inference is a bootstrap
-#' ([cpb()], [gec()] and their two-part models) it is the covariance of the
-#' stored draws, so the fit needs `se = "bootstrap"`; the interval is then the
-#' delta method's normal interval, where [ame()] and [first_difference()] take
-#' the percentile interval of the draws, and the two differ when the draws are
-#' skewed. A matrix can be given as `vcov`; the other choices of
-#' \pkg{marginaleffects}' `vcov` argument are refused, since the kind of
-#' standard error is chosen at the fit.
+#' covariance chosen at the fit. For a Katz fit with `delta` above one
+#' ([gec()] and its two-part models with `se = "bootstrap"`) it is the
+#' covariance of the stored draws; the interval is then the delta method's
+#' normal interval, where [ame()] and [first_difference()] take the percentile
+#' interval of the draws, and the two differ when the draws are skewed. A
+#' matrix can be given as `vcov`; the other choices of \pkg{marginaleffects}'
+#' `vcov` argument are refused, since the kind of standard error is chosen at
+#' the fit.
+#'
+#' A CPB fit ([cpb()], [hurdle_cpb()], [zi_cpb()]) and a Katz fit with `delta`
+#' below one get estimates but no standard errors. Their mean is kinked in the
+#' parameters wherever a ceiling \eqn{\lambda/(1-\alpha)} crosses an integer,
+#' so a delta-method standard error depends on the step of the numerical
+#' derivative: for the average slope of one simulated fit it ran from 0.020 to
+#' 0.026 over step sizes where the standard deviation over the bootstrap draws
+#' was 0.022, and for a single row near a ceiling it was about fifty times too
+#' large. [ame()], [first_difference()] and `predict(interval = )` give these
+#' fits intervals from the bootstrap draws, which involve no derivative; for a
+#' hurdle each intensity draw is paired with a normal draw of the
+#' participation coefficients.
+#'
+#' For a two-part fit \pkg{marginaleffects} finds the variables of the count
+#' equation only: `avg_slopes()` without `variables` leaves out a covariate
+#' that enters only the second equation, and `datagrid()` and
+#' `newdata = "mean"` do not work. Name the variable (`variables = "z"`) and
+#' give `newdata` as a data frame.
 #'
 #' A fit with concentrated unit effects ([cpb_fe()], [gec_fe()], a two-part CPB
 #' with `fe`) or zero-equation unit dummies gets estimates but no standard

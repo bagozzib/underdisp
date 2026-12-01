@@ -62,7 +62,17 @@
   d <- .ud_fit_data(x)
   changed <- function() stop("The fit's 'data' has changed since the model was fit.", call. = FALSE)
   rows <- if (!is.null(x[["rows"]])) x[["rows"]]
-          else .ud_kept_rows(stats::model.frame(x[["formula"]], d, na.action = stats::na.omit), d)
+          else {
+            r <- .ud_kept_rows(stats::model.frame(x[["formula"]], d, na.action = stats::na.omit), d)
+            ## a fit drops a row with a missing value in any of its variables: the second equation's and the
+            ## fixed-effects columns as well as the count equation's
+            v <- c(x[["fe"]], x[["part_fe"]], x[["zero_fe"]], x[["fe_var"]])
+            s <- .ud_second_eq(x)
+            if (!is.null(s)) v <- c(v, tryCatch(all.vars(.ud_eq_terms(x, s)), error = function(e) NULL))
+            v <- intersect(unique(unlist(v)), names(d))
+            if (length(v)) r <- r[stats::complete.cases(d[r, v, drop = FALSE])]
+            r
+          }
   y <- .obs_counts(x)
   if (length(rows) != length(y) || (length(rows) && max(rows) > nrow(d))) changed()
   dr <- d[rows, , drop = FALSE]

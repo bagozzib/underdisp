@@ -118,7 +118,7 @@ compare_dispersion <- function(formula, data, max.support = NULL, hurdle = FALSE
                  error = function(e) NULL)
   gec_delta <- NA_real_
   if (!is.null(gf) && is.finite(gf$loglik) && gf$loglik > -1e9) {
-    Pg <- function(K) gec_pmf_cpp(as.numeric(exp(gf$X %*% gf$coefficients)), gf$delta, K, gf$max.support)
+    Pg <- function(K) .gec_pmf_k(as.numeric(exp(gf$X %*% gf$coefficients)), gf$delta, K, gf$max.support)
     rows$GEC <- c(df = gf$df, logLik = gf$loglik, AIC = aic(gf$loglik, gf$df),
                   BIC = bic(gf$loglik, gf$df), scr(Pg), converged = isTRUE(gf$converged))
     gec_delta <- gf$delta

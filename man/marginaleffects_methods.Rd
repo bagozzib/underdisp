@@ -157,14 +157,32 @@ the two-part models give their equation-specific quantities.
 
 The covariance is the fit's own. For the count families (\code{\link[=count_reg]{count_reg()}},
 \code{\link[=hurdle_count]{hurdle_count()}}, \code{\link[=zi_count]{zi_count()}}) it is the analytic, robust or clustered
-covariance chosen at the fit. For a fit whose inference is a bootstrap
-(\code{\link[=cpb]{cpb()}}, \code{\link[=gec]{gec()}} and their two-part models) it is the covariance of the
-stored draws, so the fit needs \code{se = "bootstrap"}; the interval is then the
-delta method's normal interval, where \code{\link[=ame]{ame()}} and \code{\link[=first_difference]{first_difference()}} take
-the percentile interval of the draws, and the two differ when the draws are
-skewed. A matrix can be given as \code{vcov}; the other choices of
-\pkg{marginaleffects}' \code{vcov} argument are refused, since the kind of
-standard error is chosen at the fit.
+covariance chosen at the fit. For a Katz fit with \code{delta} above one
+(\code{\link[=gec]{gec()}} and its two-part models with \code{se = "bootstrap"}) it is the
+covariance of the stored draws; the interval is then the delta method's
+normal interval, where \code{\link[=ame]{ame()}} and \code{\link[=first_difference]{first_difference()}} take the percentile
+interval of the draws, and the two differ when the draws are skewed. A
+matrix can be given as \code{vcov}; the other choices of \pkg{marginaleffects}'
+\code{vcov} argument are refused, since the kind of standard error is chosen at
+the fit.
+
+A CPB fit (\code{\link[=cpb]{cpb()}}, \code{\link[=hurdle_cpb]{hurdle_cpb()}}, \code{\link[=zi_cpb]{zi_cpb()}}) and a Katz fit with \code{delta}
+below one get estimates but no standard errors. Their mean is kinked in the
+parameters wherever a ceiling \eqn{\lambda/(1-\alpha)} crosses an integer,
+so a delta-method standard error depends on the step of the numerical
+derivative: for the average slope of one simulated fit it ran from 0.020 to
+0.026 over step sizes where the standard deviation over the bootstrap draws
+was 0.022, and for a single row near a ceiling it was about fifty times too
+large. \code{\link[=ame]{ame()}}, \code{\link[=first_difference]{first_difference()}} and \code{predict(interval = )} give these
+fits intervals from the bootstrap draws, which involve no derivative; for a
+hurdle each intensity draw is paired with a normal draw of the
+participation coefficients.
+
+For a two-part fit \pkg{marginaleffects} finds the variables of the count
+equation only: \code{avg_slopes()} without \code{variables} leaves out a covariate
+that enters only the second equation, and \code{datagrid()} and
+\code{newdata = "mean"} do not work. Name the variable (\code{variables = "z"}) and
+give \code{newdata} as a data frame.
 
 A fit with concentrated unit effects (\code{\link[=cpb_fe]{cpb_fe()}}, \code{\link[=gec_fe]{gec_fe()}}, a two-part CPB
 with \code{fe}) or zero-equation unit dummies gets estimates but no standard

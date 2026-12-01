@@ -165,9 +165,16 @@ of one sign on rows with a zero count: the likelihood then rises as those
 rows' means go to zero (Santos Silva and Tenreyro 2010). The fit checks for
 this and warns, naming the terms, and \verb{$separation} holds the separated
 rows of \code{data}. A fixed-effects unit with no positive count is the same
-case for its own dummy; it is recorded in \verb{$separation$unit_dummies}
-without a warning, and the other coefficients are unaffected. The check is
-not made for a zero-truncated fit, which has no zero counts.
+case for its own dummy, whether or not it is the reference level; it is
+recorded in \verb{$separation$unit_dummies}
+without a warning, and the other coefficients are unaffected. The
+log-likelihood reported for a fit with separated rows is its supremum, the
+value it approaches as those rows' means go to zero, so information criteria
+and likelihood-ratio tests remain defined; \verb{$separation$converged} is
+\code{FALSE} if the check could not prove that it found every separated row. The
+check uses the rows with a positive weight and is
+not made for a zero-truncated fit, which has no zero counts. Counts above
+1e8 are outside the means the families are fitted on and are refused.
 }
 
 \examples{

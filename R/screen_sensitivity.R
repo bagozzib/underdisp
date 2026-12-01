@@ -60,7 +60,8 @@
     }
   }
   if (is.null(bestd)) return(NULL)
-  r <- .sens_plim(bestd$u, bestd$w, bestd$lam)
+  r <- tryCatch(.sens_plim(bestd$u, bestd$w, bestd$lam), error = function(e) NULL)   # the search kept a design without a fit
+  if (is.null(r)) return(NULL)
   list(plim = r[["plim"]], ones = r[["ones"]], design = as.data.frame(bestd))
 }
 
@@ -114,12 +115,18 @@
 #'   `NULL` uses the current stream.
 #' @return An object of class `"ud_screen_sensitivity"`: the observed
 #'   statistic, its threshold, the rate range and share of ones, and for each
-#'   search (`rates`, `rates_ones`) the deepest limit (`plim`), its simulated
+#'   search (`rates_only`, `rates_ones`) the deepest limit (`plim`), its simulated
 #'   value (`sim`), the implied share of ones and the design; `gap`, the
 #'   deepest matched limit minus the observed statistic in null standard
 #'   deviations (the null's standard deviation taken from the threshold as a
-#'   5th percentile); and `accounted`, `TRUE` when the observed statistic is
-#'   not below that limit.
+#'   5th percentile); `accounted`, `TRUE` when the observed statistic is
+#'   not below that limit; and `matched`, `FALSE` when no design has the
+#'   observed share of ones. The share of ones of a zero-truncated Poisson
+#'   falls as its rate rises, so truths with rates in the searched range have
+#'   a share within `ones_attainable`; an observed share outside it cannot be
+#'   matched, the second search is not made, and `accounted` is `FALSE`. The
+#'   range searched (`rates`) is the fitted 1st to 99th percentile, with the
+#'   lower end at least 0.001 and the upper at least 1.5 times the lower.
 #' @references Bagozzi, B. E. (2026). Revisiting Underdispersion in Political
 #'   Science: Diagnostics and a Typology for Count Data. Companion manuscript,
 #'   Appendix A.
@@ -127,7 +134,7 @@
 #' @examples
 #' \donttest{
 #' data("peacekeeping", package = "underdisp")
-#' s <- ud_screen(nmiss ~ factor(iso3), data = peacekeeping, run_cpb = FALSE,
+#' s <- ud_screen(contributions ~ factor(iso3), data = peacekeeping, run_cpb = FALSE,
 #'                run_gp = FALSE, run_comp = FALSE)
 #' screen_sensitivity(s, starts = 5, n_val = 20000)
 #' }
@@ -157,12 +164,24 @@ screen_sensitivity <- function(x, starts = 30L, validate = TRUE, n_val = 200000L
     w$sim <- if (validate) .sens_sim(w$design, as.integer(n_val), 3L, seed) else NA_real_
     w[c("plim", "sim", "ones", "design")]
   }
-  r1 <- one(NA, 0L); r2 <- one(ones, 100L)
+  r1 <- one(NA, 0L)
+  ## The share of ones of a zero-truncated Poisson falls as its rate rises, so truths with rates in [lo, hi] have a
+  ## share between those of hi and lo. An observed share outside that interval cannot be matched: no equidispersed
+  ## truth in the fitted range is like the data in this respect, and no search is made.
+  att <- c(.zt_p1(hi), .zt_p1(lo))
+  attainable <- is.finite(ones) && ones >= att[1L] - ones_tol && ones <= att[2L] + ones_tol
+  r2 <- if (attainable) tryCatch(one(ones, 100L), error = function(e) NULL)
+  matched <- !is.null(r2) && abs(r2$ones - ones) <= ones_tol + 1e-6
+  if (attainable && !matched)
+    warning("The search found no design whose share of ones is within 'ones_tol' of the observed share; the matched ",
+            "limit is not reported. Raise 'starts'.", call. = FALSE)
+  if (!matched) r2 <- list(plim = NA_real_, sim = NA_real_, ones = if (is.null(r2)) NA_real_ else r2$ones, design = NULL)
   Tst <- x[["pearson_ztp"]]; thr <- x[["ztp_threshold"]]
   sd0 <- if (is.finite(thr) && thr < 1) (1 - thr) / stats::qnorm(0.95) else NA_real_
   structure(list(statistic = Tst, threshold = thr, threshold_method = x[["ztp_threshold_method"]], n_pos = x[["n_pos"]],
                  rates = c(lo, hi), ones = ones, rates_only = r1, rates_ones = r2,
-                 gap = (r2$plim - Tst) / sd0, accounted = Tst >= r2$plim,
+                 ones_attainable = att, matched = matched,
+                 gap = (r2$plim - Tst) / sd0, accounted = if (matched) Tst >= r2$plim else if (attainable) NA else FALSE,
                  starts = starts, n_val = if (validate) n_val else NA, w_min = w_min, ones_tol = ones_tol),
             class = "ud_screen_sensitivity")
 }
@@ -179,6 +198,19 @@ print.ud_screen_sensitivity <- function(x, digits = 3, ...) {
   row <- function(lab, r) cat(sprintf("    %-34s %s%s  (implied share of ones %s)\n", lab, f(r$plim),
                                       if (is.finite(r$sim)) paste0(", simulated ", f(r$sim)) else "", f(r$ones)))
   row("rates in the fitted range", x$rates_only)
+  if (isFALSE(x$matched)) {
+    if (isTRUE(is.na(x$accounted)))
+      cat("    and the share of ones matched       not found (see the warning)
+")
+    else cat(sprintf(paste0("  No equidispersed truth with rates in the fitted range has the observed share of ones (such truths
+",
+                            "  have a share between %s and %s): a misspecified mean of this kind does not account for the data.
+"),
+                     f(x$ones_attainable[1L]), f(x$ones_attainable[2L])))
+    cat(sprintf("  (three- and four-point designs, %d starts each; the search is not exhaustive)
+", x$starts))
+    return(invisible(x))
+  }
   row("and the share of ones matched", x$rates_ones)
   if (isTRUE(x$accounted)) {
     cat("  The observed statistic is not below the deepest limit with the share of ones matched: a misspecified\n",

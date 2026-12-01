@@ -29,6 +29,8 @@ navbar:
       menu:
         - text: Getting started with underdisp
           href: articles/underdisp.html
+        - text: Evaluating count forecasts
+          href: articles/forecasting.html
 
 reference:
   - title: Package overview
@@ -107,6 +109,12 @@ reference:
       - compare_models
       - score
       - cv_score
+      - pit
+      - marginal_calibration
+      - calibration_test
+      - score_test
+      - event_prob
+      - reliability
       - ceiling_exceedance
   - title: Panel tools
     contents:
@@ -143,6 +151,7 @@ articles:
     navbar: ~
     contents:
       - underdisp
+      - articles/forecasting
 
 news:
   one_page: true

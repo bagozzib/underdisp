@@ -35,12 +35,18 @@ can be reproduced; the random-number stream is restored afterwards.
 \value{
 An object of class \code{"ud_screen_sensitivity"}: the observed
 statistic, its threshold, the rate range and share of ones, and for each
-search (\code{rates}, \code{rates_ones}) the deepest limit (\code{plim}), its simulated
+search (\code{rates_only}, \code{rates_ones}) the deepest limit (\code{plim}), its simulated
 value (\code{sim}), the implied share of ones and the design; \code{gap}, the
 deepest matched limit minus the observed statistic in null standard
 deviations (the null's standard deviation taken from the threshold as a
-5th percentile); and \code{accounted}, \code{TRUE} when the observed statistic is
-not below that limit.
+5th percentile); \code{accounted}, \code{TRUE} when the observed statistic is
+not below that limit; and \code{matched}, \code{FALSE} when no design has the
+observed share of ones. The share of ones of a zero-truncated Poisson
+falls as its rate rises, so truths with rates in the searched range have
+a share within \code{ones_attainable}; an observed share outside it cannot be
+matched, the second search is not made, and \code{accounted} is \code{FALSE}. The
+range searched (\code{rates}) is the fitted 1st to 99th percentile, with the
+lower end at least 0.001 and the upper at least 1.5 times the lower.
 }
 \description{
 The at-risk statistic of \code{\link[=ud_screen]{ud_screen()}} compares the positive counts with a
@@ -83,7 +89,7 @@ The run takes about a minute at the defaults.
 \examples{
 \donttest{
 data("peacekeeping", package = "underdisp")
-s <- ud_screen(nmiss ~ factor(iso3), data = peacekeeping, run_cpb = FALSE,
+s <- ud_screen(contributions ~ factor(iso3), data = peacekeeping, run_cpb = FALSE,
                run_gp = FALSE, run_comp = FALSE)
 screen_sensitivity(s, starts = 5, n_val = 20000)
 }

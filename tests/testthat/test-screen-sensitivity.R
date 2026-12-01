@@ -56,3 +56,15 @@ test_that("the search reproduces the companion paper's peacekeeping row", {
   expect_equal(o$gap, 0.797, tolerance = 0.05)
   expect_false(o$accounted)
 })
+
+test_that("a share of ones that no truth in the range has is reported, not printed as matched", {
+  skip_on_cran()
+  set.seed(51); n <- 400; x <- rnorm(n)
+  d <- data.frame(y = 2L + rbinom(n, 1, plogis(-2 + 0.3 * x)), x = x)        # counts on 2 and 3: no ones
+  s <- suppressWarnings(ud_screen(y ~ x, data = d, run_cpb = FALSE, run_gp = FALSE, run_comp = FALSE))
+  expect_no_error(r <- screen_sensitivity(s, starts = 3, validate = FALSE))
+  expect_false(r$matched); expect_false(r$accounted)
+  expect_true(is.na(r$rates_ones$plim))
+  expect_lt(r$ones, r$ones_attainable[1])
+  expect_output(print(r), "No equidispersed truth")
+})
