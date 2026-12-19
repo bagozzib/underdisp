@@ -1,3 +1,16 @@
+## Resubmission
+
+This is a resubmission of underdisp 0.3.0. The pretest of the first upload
+reported:
+
+* Overall checktime 11 min > 10 min on r-devel-windows-x86_64. The 53 slowest
+  tests now skip on CRAN; they still run in the full test suite on GitHub
+  Actions and locally. On win-builder R-devel the tests now take 82 s (224 s
+  before) and the whole check 452 s (587 s before). Nothing else in
+  the package changed.
+* On Debian, a timeout reaching https://www.gnu.org/licenses/gpl-3.0 (the
+  license link in README.md). The same URL check passed on Windows.
+
 ## underdisp 0.3.0
 
 This is a feature release. It adds methods for the marginaleffects and
