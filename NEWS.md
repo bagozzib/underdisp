@@ -1,4 +1,4 @@
-# underdisp (development version)
+# underdisp 0.3.0
 
 ## Changes to results
 
