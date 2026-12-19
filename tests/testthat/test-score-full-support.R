@@ -103,6 +103,7 @@ test_that("cv_score() scores no row when no fold can be fitted", {
 })
 
 test_that("the comparison tables report the whole-support RPS", {
+  skip_on_cran()
   set.seed(17); n <- 150; x <- rnorm(n)
   d <- data.frame(y = rcpb(n, exp(1 + 0.4 * x), 0.5, truncated = FALSE), x = x)
   fp <- count_reg(y ~ x, d, "poisson", se = "none")

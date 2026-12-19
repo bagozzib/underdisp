@@ -13,6 +13,7 @@ st_fits <- function(d, ...) {
 }
 
 test_that("the test's variances are the standard ones", {
+  skip_on_cran()
   skip_if_not_installed("sandwich")
   d <- st_data(); f <- st_fits(d); dd <- f$a$rps_i - f$b$rps_i; m <- lm(dd ~ 1); n <- nrow(d)
   t0 <- score_test(f$a, f$b)

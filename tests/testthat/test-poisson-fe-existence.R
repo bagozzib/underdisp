@@ -115,6 +115,7 @@ test_that("the units of a covariate do not create a separation", {
 })
 
 test_that("a reference unit with no positive count is recorded as the other empty units are", {
+  skip_on_cran()
   set.seed(33); G <- 12; Tt <- 8
   d <- data.frame(id = factor(rep(seq_len(G), each = Tt)), x = rnorm(G * Tt))
   d$y <- rpois(G * Tt, exp(0.2 + 0.4 * d$x)); d$y[d$id %in% c(1, 7)] <- 0L

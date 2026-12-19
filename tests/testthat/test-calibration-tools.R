@@ -6,6 +6,7 @@ ct_data <- function(n = 600, seed = 81) {
 }
 
 test_that("the PIT and the marginal calibration diagram are what their definitions give", {
+  skip_on_cran()
   d <- ct_data(); tr <- d[1:300, ]; te <- d[301:600, ]
   f <- count_reg(y ~ x, tr, "poisson", se = "none"); mu <- exp(cbind(1, te$x) %*% f$coefficients)[, 1]
   p <- pit(f, newdata = te)
@@ -42,6 +43,7 @@ test_that("the PIT and the marginal calibration diagram are what their definitio
 })
 
 test_that("the calibration test's moments and statistic are the ones the definition gives", {
+  skip_on_cran()
   d <- ct_data(); tr <- d[1:300, ]; te <- d[301:600, ]
   f <- count_reg(y ~ x, tr, "poisson", se = "none"); mu <- exp(cbind(1, te$x) %*% f$coefficients)[, 1]
   fc <- score(f, newdata = te, detail = TRUE)
@@ -93,6 +95,7 @@ test_that("the test separates a Poisson forecast of underdispersed counts from a
 })
 
 test_that("the variance carries the estimation error of a fit that holds a covariance matrix", {
+  skip_on_cran()
   d <- ct_data(); tr <- d[1:300, ]; te <- d[301:600, ]
   f0 <- count_reg(y ~ x, tr, "poisson", se = "none"); f <- count_reg(y ~ x, tr, "poisson")
   X <- cbind(1, te$x); mu <- exp(X %*% f$coefficients)[, 1]; V <- (mu + 2 * mu^2) / mu^2
@@ -136,6 +139,7 @@ test_that("with bootstrap draws the added variance is that of the expected score
 })
 
 test_that("the test reports the shift of its centre and warns when the fit has many parameters for its training counts", {
+  skip_on_cran()
   set.seed(11); n <- 2200; X <- matrix(rnorm(n * 8), n, dimnames = list(NULL, paste0("x", 1:8)))
   d <- data.frame(y = rpois(n, exp(1 + 0.4 * X[, 1])), X)
   f8 <- count_reg(y ~ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8, d[1:200, ], "poisson")

@@ -31,6 +31,7 @@ test_that("single-equation fits have the standard accessors (quick)", {
 })
 
 test_that("update() refits from the stored call", {
+  skip_on_cran()
   dd <- mm_data(); d <- dd$d
   f  <- cpb(y ~ x, d, truncated = FALSE, se = "none")
   f0 <- update(f, . ~ 1)

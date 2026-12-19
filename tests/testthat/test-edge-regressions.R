@@ -60,6 +60,7 @@ test_that("model.frame() takes the rows of a two-part fit with a missing value i
 })
 
 test_that("the gamma-count's support reaches its tail at a small alpha", {
+  skip_on_cran()
   fam <- underdisp:::.count_fam("gammacount")
   for (a in c(0.005, 0.01, 0.02, 0.1)) for (mu in c(0.5, 3)) {
     K <- fam$kmax(mu, a)

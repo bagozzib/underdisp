@@ -57,6 +57,7 @@ test_that("the validation designs' refusals and records", {
 })
 
 test_that("score_test() and the tools refuse what they cannot compare", {
+  skip_on_cran()
   pan <- fa_panel(); f3 <- rep(1:3, length.out = nrow(pan))
   a <- cv_score(fa_pois, pan, folds = f3, scores = "brier", event = "zero", unit = "id", time = "t")
   b <- cv_score(function(tr) count_reg(y ~ 1, tr, "poisson", se = "none"), pan, folds = f3, scores = "brier", event = ">= 2", unit = "id", time = "t")
