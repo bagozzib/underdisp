@@ -170,7 +170,7 @@ d <- data.frame(y = rcpb(200, exp(1 + 0.4 * x), 0.5, truncated = FALSE), x = x)
 fit <- cpb(y ~ x, d, truncated = FALSE, se = "none")
 formula(fit)
 #> y ~ x
-#> <environment: 0x557fcf3f2a38>
+#> <environment: 0x55a7d1657c00>
 head(model.matrix(fit))
 #>   (Intercept)          x
 #> 1           1 -0.6264538
