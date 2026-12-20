@@ -100,7 +100,7 @@ d <- data.frame(y = y, x = x, z = z)
 compare_models(hurdle = hurdle_cpb(y ~ x, data = d, participation = ~ z),
                zi = zi_cpb(y ~ x, data = d, zero = ~ z))
 #>        df    logLik      AIC      BIC logscore       rps truncated separated
-#> hurdle  5 -552.8141 1115.628 1135.586 1.382035 0.9930062     FALSE     FALSE
-#> zi      5 -555.1695 1120.339 1140.296 1.387924 0.9981824     FALSE     FALSE
+#> hurdle  5 -552.8141 1115.628 1135.586 1.382035 0.9930624     FALSE     FALSE
+#> zi      5 -555.1695 1120.339 1140.296 1.387924 0.9982262     FALSE     FALSE
 # }
 ```

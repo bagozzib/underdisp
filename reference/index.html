@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">underdisp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,6 +20,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/underdisp.html">Getting started with underdisp</a></li>
+    <li><a class="dropdown-item" href="../articles/forecasting.html">Evaluating count forecasts</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -63,6 +64,27 @@
 
 
       <dl><dt>
+
+          <code><a href="screen_sensitivity.html">screen_sensitivity()</a></code>
+
+        </dt>
+        <dd>Sensitivity of the at-risk screen to a misspecified mean</dd>
+
+        <dt>
+
+          <code><a href="ceiling_influence.html">ceiling_influence()</a></code>
+
+        </dt>
+        <dd>Influence of single cases on the CPB's ceiling</dd>
+
+        <dt>
+
+          <code><a href="screen_influence.html">screen_influence()</a></code>
+
+        </dt>
+        <dd>Influence of single cases or clusters on the screen's at-risk statistic</dd>
+
+        <dt>
 
           <code><a href="ud_screen.html">ud_screen()</a></code>
 
@@ -288,6 +310,13 @@
 
         </dt>
         <dd>Residuals of a fitted model</dd>
+
+        <dt>
+
+          <code><a href="model_methods.html">terms(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;gec&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="model_methods.html">terms(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="model_methods.html">formula(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.frame(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="model_methods.html">model.matrix(<i>&lt;zi_count&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Formula, terms, model frame and design matrix of a fitted model</dd>
       </dl></div><div class="section level2">
       <h2 id="predictions">Predictions<a class="anchor" aria-label="anchor" href="#predictions"></a></h2>
 
@@ -444,6 +473,20 @@
 
       <dl><dt>
 
+          <code><a href="wald_test.html">wald_test()</a></code>
+
+        </dt>
+        <dd>Joint Wald test that a set of coefficients is zero</dd>
+
+        <dt>
+
+          <code><a href="anova.count_reg.html">anova(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="anova.count_reg.html">anova(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="anova.count_reg.html">anova(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="anova.count_reg.html">anova(<i>&lt;cpb&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Likelihood-ratio tests between nested fits</dd>
+
+        <dt>
+
           <code><a href="compare_models.html">compare_models()</a></code>
 
         </dt>
@@ -462,6 +505,48 @@
 
         </dt>
         <dd>Cross-validated proper scores for a count model</dd>
+
+        <dt>
+
+          <code><a href="pit.html">pit()</a></code>
+
+        </dt>
+        <dd>The non-randomized probability integral transform of count forecasts</dd>
+
+        <dt>
+
+          <code><a href="marginal_calibration.html">marginal_calibration()</a></code>
+
+        </dt>
+        <dd>Marginal calibration of count forecasts</dd>
+
+        <dt>
+
+          <code><a href="calibration_test.html">calibration_test()</a></code>
+
+        </dt>
+        <dd>Test of the calibration of held-out count forecasts</dd>
+
+        <dt>
+
+          <code><a href="score_test.html">score_test()</a></code>
+
+        </dt>
+        <dd>Test that two forecasts of the same counts score equally</dd>
+
+        <dt>
+
+          <code><a href="event_prob.html">event_prob()</a></code>
+
+        </dt>
+        <dd>Predicted probabilities of an event of the count</dd>
+
+        <dt>
+
+          <code><a href="reliability.html">reliability()</a></code>
+
+        </dt>
+        <dd>Reliability diagram of event forecasts</dd>
 
         <dt>
 
@@ -608,6 +693,29 @@
 
         </dt>
         <dd>Augment data with CPB fitted values (broom method)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="marginaleffects-and-sandwich-methods">marginaleffects and sandwich methods<a class="anchor" aria-label="anchor" href="#marginaleffects-and-sandwich-methods"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_coef(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">set_coef(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_vcov(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;cpb_fe&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;hurdle_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;hurdle_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;hurdle_count&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;zi_cpb&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;zi_gec&gt;</i>)</a></code> <code><a href="marginaleffects_methods.html">get_predict(<i>&lt;zi_count&gt;</i>)</a></code>
+
+        </dt>
+        <dd>marginaleffects methods</dd>
+
+        <dt>
+
+          <code><a href="sandwich_methods.html">estfun(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="sandwich_methods.html">estfun(<i>&lt;zi_count&gt;</i>)</a></code> <code><a href="sandwich_methods.html">bread(<i>&lt;count_reg&gt;</i>)</a></code> <code><a href="sandwich_methods.html">bread(<i>&lt;zi_count&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Score contributions and bread for the sandwich package</dd>
       </dl></div><div class="section level2">
       <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h2>
 

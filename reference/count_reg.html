@@ -21,7 +21,7 @@ robust-standard-error accounting rather than reconciled across packages."></head
 
     <a class="navbar-brand me-2" href="../index.html">underdisp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,6 +34,7 @@ robust-standard-error accounting rather than reconciled across packages."></head
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/underdisp.html">Getting started with underdisp</a></li>
+    <li><a class="dropdown-item" href="../articles/forecasting.html">Evaluating count forecasts</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -48,7 +49,7 @@ robust-standard-error accounting rather than reconciled across packages."></head
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Matched count regressions: Poisson, negative binomial, COM-Poisson, generalized Poisson, gamma-count, double Poisson, hyper-Poisson, exponentially weighted Poisson</h1>
-      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/v0.2.1/R/glm_families.R" class="external-link"><code>R/glm_families.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/main/R/glm_families.R" class="external-link"><code>R/glm_families.R</code></a></small>
       <div class="d-none name"><code>count_reg.Rd</code></div>
     </div>
 
@@ -226,10 +227,32 @@ evaluated once with their total weight, so an intercept-only or
 few-category design costs as many evaluations as it has distinct rows.
 <code>se = "robust"</code> and <code>"cluster"</code> add numerical scores at the same cost per
 parameter.</p>
+<p>The Poisson with unit dummies (<code>family = "poisson"</code> with <code>fe</code>) is fitted by
+iteratively reweighted least squares with a closed-form covariance, so it
+takes about the time of <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm()</a></code>.</p>
+<p>The estimates of a count equation do not exist when a covariate, or a
+combination of covariates, is zero on every row with a positive count and
+of one sign on rows with a zero count: the likelihood then rises as those
+rows' means go to zero (Santos Silva and Tenreyro 2010). The fit checks for
+this and warns, naming the terms, and <code>$separation</code> holds the separated
+rows of <code>data</code>. A fixed-effects unit with no positive count is the same
+case for its own dummy, whether or not it is the reference level; it is
+recorded in <code>$separation$unit_dummies</code>
+without a warning, and the other coefficients are unaffected. The
+log-likelihood reported for a fit with separated rows is its supremum, the
+value it approaches as those rows' means go to zero, so information criteria
+and likelihood-ratio tests remain defined; <code>$separation$converged</code> is
+<code>FALSE</code> if the check could not prove that it found every separated row. The
+check uses the rows with a positive weight and is
+not made for a zero-truncated fit, which has no zero counts. Counts above
+1e8 are outside the means the families are fitted on and are refused.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>King, G. and Roberts, M. E. (2015). How robust standard errors
+    <p>Santos Silva, J. M. C. and Tenreyro, S. (2010). On the existence
+of the maximum likelihood estimates in Poisson regression.
+<em>Economics Letters</em>, 107(2), 310-312.
+King, G. and Roberts, M. E. (2015). How robust standard errors
 expose methodological problems they do not fix, and what to do about it.
 <em>Political Analysis</em>, 23(2), 159-179.
 Huang, A. (2017). Mean-parametrized Conway–Maxwell–Poisson
@@ -284,8 +307,8 @@ to Poisson models. <em>Econometrica</em>, 52(3), 701-720. Wooldridge, J. M.
 <span class="r-out co"><span class="r-pr">#&gt;</span> alpha (gamma-count dispersion; &gt; 1 underdispersed): 1.9406  [Var/Mean ~ 0.515]</span>
 <span class="r-in"><span><span class="fu"><a href="compare_models.html">compare_models</a></span><span class="op">(</span>poisson <span class="op">=</span> <span class="fu">count_reg</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, <span class="va">d</span>, family <span class="op">=</span> <span class="st">"poisson"</span><span class="op">)</span>, gammacount <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            df    logLik      AIC      BIC logscore       rps truncated</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gammacount  3 -637.0878 1280.176 1292.150 1.592719 0.6721447     FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> poisson     2 -661.4718 1326.944 1334.927 1.653679 0.6905665     FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gammacount  3 -637.0878 1280.176 1292.150 1.592719 0.6722020     FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> poisson     2 -661.4718 1326.944 1334.927 1.653679 0.6909419     FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            separated</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gammacount     FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> poisson        FALSE</span>

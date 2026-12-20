@@ -135,6 +135,11 @@ fitted parameter share of the positives), and `overconditioned` (`TRUE`
 when that share reaches 0.10, the region where the calibrated threshold
 is anti-conservative; the printout then flags the verdict as diagnostic
 rather than probative and recommends `ztp_threshold = "bootstrap"`).
+`atrisk_rates` and `atrisk_ones` hold the 1st and 99th percentiles of
+the fitted at-risk rates and the share of ones among the positive
+counts, which
+[`screen_sensitivity()`](https://bagozzib.github.io/underdisp/reference/screen_sensitivity.md)
+uses.
 
 ## Details
 
@@ -160,7 +165,9 @@ Diagnostics and a Typology for Count Data. Companion manuscript.
 ## See also
 
 [`cpb()`](https://bagozzib.github.io/underdisp/reference/cpb.md),
-[`compare_dispersion()`](https://bagozzib.github.io/underdisp/reference/compare_dispersion.md)
+[`compare_dispersion()`](https://bagozzib.github.io/underdisp/reference/compare_dispersion.md),
+[`screen_sensitivity()`](https://bagozzib.github.io/underdisp/reference/screen_sensitivity.md),
+[`screen_influence()`](https://bagozzib.github.io/underdisp/reference/screen_influence.md)
 
 ## Examples
 

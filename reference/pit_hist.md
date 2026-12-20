@@ -16,7 +16,10 @@ pit_hist(
   main = "PIT histogram",
   xlab = "PIT",
   ylab = "Relative frequency",
-  ...
+  ...,
+  newdata = NULL,
+  weights = NULL,
+  offset = NULL
 )
 ```
 
@@ -27,7 +30,9 @@ pit_hist(
   A fitted `underdisp` count model (any class
   [`score()`](https://bagozzib.github.io/underdisp/reference/score.md)
   takes); a fit with frequency weights counts each row as many times as
-  its weight.
+  its weight. Also a forecast table (`score(..., detail = TRUE)`) or a
+  [`cv_score()`](https://bagozzib.github.io/underdisp/reference/cv_score.md)
+  result, for the histogram of its held-out counts.
 
 - bins:
 
@@ -42,10 +47,27 @@ pit_hist(
   Passed to
   [`graphics::barplot()`](https://rdrr.io/r/graphics/barplot.html).
 
+- newdata, weights, offset:
+
+  Optional held-out rows for a fitted model, with their frequency
+  weights and offset, as in
+  [`score()`](https://bagozzib.github.io/underdisp/reference/score.md);
+  for fits on King's support.
+
 ## Value
 
 Invisibly, the vector of bin heights (normalized so that a calibrated
 model gives heights near one).
+
+## Details
+
+In sample a model looks better calibrated than it is, since its
+parameters were tuned to the counts shown. Give `newdata`, or a
+[`cv_score()`](https://bagozzib.github.io/underdisp/reference/cv_score.md)
+result, for the histogram of held-out counts. A held-out count to which
+the model gives no probability falls in the last bin if it is above the
+model's support (above a CPB's ceiling) and in the first if it is below
+it.
 
 ## Examples
 

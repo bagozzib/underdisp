@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">underdisp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/underdisp.html">Getting started with underdisp</a></li>
+    <li><a class="dropdown-item" href="articles/forecasting.html">Evaluating count forecasts</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -80,7 +81,7 @@
 <li>
 <strong>Bias-corrected fixed effects</strong> — <code>bias_correct = "jackknife"</code> removes the 1/T incidental-parameters bias of the fixed-effects dispersion estimate (split-panel jackknife, Dhaene &amp; Jochmans 2015), behind a validity gate that refuses the correction, with an informative warning, on panels that violate the method’s time-homogeneity requirement.</li>
 <li>
-<strong>Calibration and diagnostics</strong> — hanging rootograms, PIT histograms, and <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> methods for every model class, so any fit plugs into <code>DHARMa</code>’s simulated-residual diagnostics via <code><a href="https://rdrr.io/pkg/DHARMa/man/createDHARMa.html" class="external-link">DHARMa::createDHARMa()</a></code>.</li>
+<strong>Calibration and diagnostics</strong> — hanging rootograms, PIT histograms, and <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> methods for every model class, so any fit plugs into <code>DHARMa</code>’s simulated-residual diagnostics via <code><a href="https://florianhartig.github.io/DHARMa/reference/createDHARMa.html" class="external-link">DHARMa::createDHARMa()</a></code>.</li>
 <li>
 <strong>Quantities of interest</strong> — predicted count distributions, the implied ceiling, incidence-rate ratios, first differences (on each margin of a two-part model, extensive and intensive), predictions with confidence intervals, and average marginal effects (<code><a href="reference/ame.html">ame()</a></code>), with bootstrap, delta-method, or profile-likelihood uncertainty; <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> for every class; parallel bootstraps via <code>cores =</code>; <code>broom</code>, <code>modelsummary</code>, and <code>texreg</code> support throughout.</li>
 </ul>

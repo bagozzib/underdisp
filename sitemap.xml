@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://bagozzib.github.io/underdisp/404.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/articles/forecasting.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/articles/index.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/articles/underdisp.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/authors.html</loc></url>
@@ -7,9 +8,12 @@
 <url><loc>https://bagozzib.github.io/underdisp/news/index.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/alpha_confint.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/ame.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/anova.count_reg.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/augment.cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/calibrate_alpha.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/calibration_test.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/ceiling_exceedance.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/ceiling_influence.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/compare_dispersion.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/compare_models.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/compois-distribution.html</loc></url>
@@ -23,6 +27,7 @@
 <url><loc>https://bagozzib.github.io/underdisp/reference/dispersion_profile.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/dispersion_test.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/doublepois-distribution.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/event_prob.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/ewp-distribution.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/first_difference.count.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/first_difference.html</loc></url>
@@ -42,8 +47,12 @@
 <url><loc>https://bagozzib.github.io/underdisp/reference/index.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/irr.count.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/irr.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/marginal_calibration.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/model_methods.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/mundlak.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/peacekeeping.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/pit.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/pit_hist.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/predict.count_reg.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/predict.cpb.html</loc></url>
@@ -57,17 +66,23 @@
 <url><loc>https://bagozzib.github.io/underdisp/reference/predict.zi_cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/predict.zi_gec.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/rcpb.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/reliability.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/residuals.underdisp.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/rhurdle_cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/rootogram.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/rzicpb.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/sandwich_methods.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/score.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/score_test.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/screen_influence.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/screen_sensitivity.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/simulate.underdisp.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/summary.cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/tidy.cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/ud_screen.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/underdisp-package.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/vcov.cpb_fe.html</loc></url>
+<url><loc>https://bagozzib.github.io/underdisp/reference/wald_test.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/zi_count.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/zi_cpb.html</loc></url>
 <url><loc>https://bagozzib.github.io/underdisp/reference/zi_gec.html</loc></url>

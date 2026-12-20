@@ -82,7 +82,7 @@ and diagnostics that treat every model on the same footing.
   and [`simulate()`](https://rdrr.io/r/stats/simulate.html) methods for
   every model class, so any fit plugs into `DHARMa`’s simulated-residual
   diagnostics via
-  [`DHARMa::createDHARMa()`](https://rdrr.io/pkg/DHARMa/man/createDHARMa.html).
+  [`DHARMa::createDHARMa()`](https://florianhartig.github.io/DHARMa/reference/createDHARMa.html).
 - **Quantities of interest** — predicted count distributions, the
   implied ceiling, incidence-rate ratios, first differences (on each
   margin of a two-part model, extensive and intensive), predictions with

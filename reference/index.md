@@ -8,6 +8,13 @@
 
 ## Screening and diagnostics
 
+- [`screen_sensitivity()`](https://bagozzib.github.io/underdisp/reference/screen_sensitivity.md)
+  : Sensitivity of the at-risk screen to a misspecified mean
+- [`ceiling_influence()`](https://bagozzib.github.io/underdisp/reference/ceiling_influence.md)
+  : Influence of single cases on the CPB's ceiling
+- [`screen_influence()`](https://bagozzib.github.io/underdisp/reference/screen_influence.md)
+  : Influence of single cases or clusters on the screen's at-risk
+  statistic
 - [`ud_screen()`](https://bagozzib.github.io/underdisp/reference/ud_screen.md)
   : Screen a count outcome for underdispersion
 - [`compare_dispersion()`](https://bagozzib.github.io/underdisp/reference/compare_dispersion.md)
@@ -97,6 +104,43 @@ One formula interface, one class per model, one set of methods.
   [`residuals(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/residuals.underdisp.md)
   [`residuals(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/residuals.underdisp.md)
   : Residuals of a fitted model
+- [`terms(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`terms(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`formula(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.frame(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  [`model.matrix(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/model_methods.md)
+  : Formula, terms, model frame and design matrix of a fitted model
 
 ## Predictions
 
@@ -158,12 +202,31 @@ One formula interface, one class per model, one set of methods.
 
 ## Model comparison and scoring
 
+- [`wald_test()`](https://bagozzib.github.io/underdisp/reference/wald_test.md)
+  : Joint Wald test that a set of coefficients is zero
+- [`anova(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/anova.count_reg.md)
+  [`anova(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/anova.count_reg.md)
+  [`anova(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/anova.count_reg.md)
+  [`anova(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/anova.count_reg.md)
+  : Likelihood-ratio tests between nested fits
 - [`compare_models()`](https://bagozzib.github.io/underdisp/reference/compare_models.md)
   : Compare fitted underdispersed-count models
 - [`score()`](https://bagozzib.github.io/underdisp/reference/score.md) :
   Proper scoring rules for a fitted count model
 - [`cv_score()`](https://bagozzib.github.io/underdisp/reference/cv_score.md)
   : Cross-validated proper scores for a count model
+- [`pit()`](https://bagozzib.github.io/underdisp/reference/pit.md) : The
+  non-randomized probability integral transform of count forecasts
+- [`marginal_calibration()`](https://bagozzib.github.io/underdisp/reference/marginal_calibration.md)
+  : Marginal calibration of count forecasts
+- [`calibration_test()`](https://bagozzib.github.io/underdisp/reference/calibration_test.md)
+  : Test of the calibration of held-out count forecasts
+- [`score_test()`](https://bagozzib.github.io/underdisp/reference/score_test.md)
+  : Test that two forecasts of the same counts score equally
+- [`event_prob()`](https://bagozzib.github.io/underdisp/reference/event_prob.md)
+  : Predicted probabilities of an event of the count
+- [`reliability()`](https://bagozzib.github.io/underdisp/reference/reliability.md)
+  : Reliability diagram of event forecasts
 - [`ceiling_exceedance()`](https://bagozzib.github.io/underdisp/reference/ceiling_exceedance.md)
   : Held-out ceiling exceedance of a CPB fit
 
@@ -257,6 +320,55 @@ One formula interface, one class per model, one set of methods.
   : Glance at a fitted model (broom method)
 - [`augment(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/augment.cpb.md)
   : Augment data with CPB fitted values (broom method)
+
+## marginaleffects and sandwich methods
+
+- [`get_coef(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_coef(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`set_coef(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_vcov(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<cpb_fe>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<hurdle_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<hurdle_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<hurdle_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<zi_cpb>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<zi_gec>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  [`get_predict(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/marginaleffects_methods.md)
+  : marginaleffects methods
+- [`estfun(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/sandwich_methods.md)
+  [`estfun(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/sandwich_methods.md)
+  [`bread(`*`<count_reg>`*`)`](https://bagozzib.github.io/underdisp/reference/sandwich_methods.md)
+  [`bread(`*`<zi_count>`*`)`](https://bagozzib.github.io/underdisp/reference/sandwich_methods.md)
+  : Score contributions and bread for the sandwich package
 
 ## Data
 

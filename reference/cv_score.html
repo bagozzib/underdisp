@@ -7,7 +7,10 @@ criterion for comparing models that differ in the number of parameters (for
 example a hurdle with per-unit participation fixed effects against a
 zero-inflated model). Per-observation held-out scores are returned so two
 models fit on the same folds can be compared with a paired, cluster-robust
-test. Each fold is scored as score() scores newdata: a unit, or a level
+test. A held-out row with a missing value in a variable of the model is not
+scored; the result counts such rows (n_incomplete) and a warning gives
+their number, since two models with different variables are then scored on
+different rows. Each fold is scored as score() scores newdata: a unit, or a level
 of any factor, that the training folds lack enters at the reference unit,
 and a unit a two-part fit holds at a limit is scored at that limit."><meta property="og:description" content="K-fold cross-validated log score and RPS: the data are split into k folds,
 the model is refit on each training set via fitfun, and its predicted
@@ -17,7 +20,10 @@ criterion for comparing models that differ in the number of parameters (for
 example a hurdle with per-unit participation fixed effects against a
 zero-inflated model). Per-observation held-out scores are returned so two
 models fit on the same folds can be compared with a paired, cluster-robust
-test. Each fold is scored as score() scores newdata: a unit, or a level
+test. A held-out row with a missing value in a variable of the model is not
+scored; the result counts such rows (n_incomplete) and a warning gives
+their number, since two models with different variables are then scored on
+different rows. Each fold is scored as score() scores newdata: a unit, or a level
 of any factor, that the training folds lack enters at the reference unit,
 and a unit a two-part fit holds at a limit is scored at that limit."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -27,7 +33,7 @@ and a unit a two-part fit holds at a limit is scored at that limit."></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">underdisp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,6 +46,7 @@ and a unit a two-part fit holds at a limit is scored at that limit."></head><bod
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/underdisp.html">Getting started with underdisp</a></li>
+    <li><a class="dropdown-item" href="../articles/forecasting.html">Evaluating count forecasts</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -54,7 +61,7 @@ and a unit a two-part fit holds at a limit is scored at that limit."></head><bod
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Cross-validated proper scores for a count model</h1>
-      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/v0.2.1/R/calibration.R" class="external-link"><code>R/calibration.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/main/R/calibration.R" class="external-link"><code>R/calibration.R</code></a></small>
       <div class="d-none name"><code>cv_score.Rd</code></div>
     </div>
 
@@ -67,7 +74,10 @@ criterion for comparing models that differ in the number of parameters (for
 example a hurdle with per-unit participation fixed effects against a
 zero-inflated model). Per-observation held-out scores are returned so two
 models fit on the <em>same</em> folds can be compared with a paired, cluster-robust
-test. Each fold is scored as <code><a href="score.html">score()</a></code> scores <code>newdata</code>: a unit, or a level
+test. A held-out row with a missing value in a variable of the model is not
+scored; the result counts such rows (<code>n_incomplete</code>) and a warning gives
+their number, since two models with different variables are then scored on
+different rows. Each fold is scored as <code><a href="score.html">score()</a></code> scores <code>newdata</code>: a unit, or a level
 of any factor, that the training folds lack enters at the reference unit,
 and a unit a two-part fit holds at a limit is scored at that limit.</p>
     </div>
@@ -82,7 +92,18 @@ and a unit a two-part fit holds at a limit is scored at that limit.</p>
 <span>  folds <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cores <span class="op">=</span> <span class="fl">1L</span>,</span>
 <span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  offset <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  offset <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  scores <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  event <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  level <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  keep_prob <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"random"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"rolling"</span><span class="op">)</span>,</span>
+<span>  unit <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  time <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  horizon <span class="op">=</span> <span class="fl">1L</span>,</span>
+<span>  initial <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  step <span class="op">=</span> <span class="fl">1L</span>,</span>
+<span>  window <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -105,8 +126,8 @@ fitted <code>underdisp</code> model, e.g.
 
 
 <dt id="arg-kmax">kmax<a class="anchor" aria-label="anchor" href="#arg-kmax"></a></dt>
-<dd><p>Highest count to evaluate; if <code>NULL</code>, taken from a fit on the full
-data (one extra fit).</p></dd>
+<dd><p>Highest count in the RPS's sum, as in <code><a href="score.html">score()</a></code>: <code>NULL</code> (the
+default) sums over the whole support, and a number stops the sum there.</p></dd>
 
 
 <dt id="arg-folds">folds<a class="anchor" aria-label="anchor" href="#arg-folds"></a></dt>
@@ -133,12 +154,108 @@ of <code>data</code> or a numeric vector with one value per row, split with the 
 It is needed when <code>fitfun</code> gives its fit the offset as a vector. The fold
 fits see the offset only through <code>fitfun</code>.</p></dd>
 
+
+<dt id="arg-scores-event-level">scores, event, level<a class="anchor" aria-label="anchor" href="#arg-scores-event-level"></a></dt>
+<dd><p>Further scores of the held-out rows, as in
+<code><a href="score.html">score()</a></code>.</p></dd>
+
+
+<dt id="arg-keep-prob">keep_prob<a class="anchor" aria-label="anchor" href="#arg-keep-prob"></a></dt>
+<dd><p>Whether the result keeps the table of held-out predicted
+probabilities. The default, <code>NULL</code>, keeps it up to five million cells
+(rows times counts) and says so when it does not; <code>TRUE</code> and <code>FALSE</code>
+decide it.</p></dd>
+
+
+<dt id="arg-design">design<a class="anchor" aria-label="anchor" href="#arg-design"></a></dt>
+<dd><p>Which rows train each fit and which it is scored on; see
+Validation designs. <code>folds</code>, when given, takes precedence.</p></dd>
+
+
+<dt id="arg-unit-time">unit, time<a class="anchor" aria-label="anchor" href="#arg-unit-time"></a></dt>
+<dd><p>Names of the columns of <code>data</code> that hold the unit and
+the period: <code>unit</code> for <code>design = "unit"</code>, <code>time</code> for <code>"period"</code> and
+<code>"rolling"</code>. With <code>unit</code> given, any design also records which scored rows
+are of units that have no training row.</p></dd>
+
+
+<dt id="arg-horizon">horizon<a class="anchor" aria-label="anchor" href="#arg-horizon"></a></dt>
+<dd><p>For <code>design = "rolling"</code>: how many periods after the origin
+the scored period lies (default 1).</p></dd>
+
+
+<dt id="arg-initial">initial<a class="anchor" aria-label="anchor" href="#arg-initial"></a></dt>
+<dd><p>For <code>design = "rolling"</code>: the position of the first origin,
+the number of periods up to and including it (default: half of the
+periods, rounded up). The first training set holds these periods, or
+the last <code>window</code> of them.</p></dd>
+
+
+<dt id="arg-step">step<a class="anchor" aria-label="anchor" href="#arg-step"></a></dt>
+<dd><p>For <code>design = "rolling"</code>: how many periods the origin advances
+between fits (default 1).</p></dd>
+
+
+<dt id="arg-window">window<a class="anchor" aria-label="anchor" href="#arg-window"></a></dt>
+<dd><p>For <code>design = "rolling"</code>: train on the last <code>window</code> periods
+up to the origin (a sliding window); <code>NULL</code>, the default, trains on all
+periods up to the origin (an expanding window).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>"cv_score"</code>: a list with the mean held-out
 <code>logscore</code> and <code>rps</code>, the per-observation vectors <code>logscore_i</code>/<code>rps_i</code>, and
-the <code>folds</code> used.</p>
+the <code>folds</code> used (under <code>"rolling"</code>, the number of the origin that scores
+each row, with the origins' periods in <code>origin</code>). With the sum over the whole support (the default) and
+fits on King's support it also holds <code>forecast</code>, the forecast table of
+the held-out rows (class <code>"ud_forecast"</code>, see <code><a href="score.html">score()</a></code>; <code>index</code> and <code>fold</code>
+give each row's position in <code>data</code> and its fold), and <code>scores</code>, the means
+of the further scores asked for.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="validation-designs">Validation designs<a class="anchor" aria-label="anchor" href="#validation-designs"></a></h2>
+
+
+<dl><dt><code>"random"</code></dt>
+<dd><p>K-fold over rows, the default. On a panel a row's
+training set then holds later rows of its own unit, so the score is
+not that of a forecast.</p></dd>
+
+<dt><code>"unit"</code></dt>
+<dd><p>Whole units are held out, in <code>k</code> groups drawn at random:
+the score of predicting a unit that was not observed. A fixed-effects
+fit has no effect for such a unit and scores it at the reference unit
+(see <code><a href="score.html">score()</a></code>); <code><a href="mundlak.html">mundlak()</a></code> is the alternative that carries the unit's
+covariate means to new units.</p></dd>
+
+<dt><code>"period"</code></dt>
+<dd><p>Whole periods are held out, in <code>k</code> contiguous blocks.
+Each block is predicted from the periods before and after it, which
+measures filling in periods, not forecasting them.</p></dd>
+
+<dt><code>"rolling"</code></dt>
+<dd><p>Rolling origin: each fit is trained on the periods up
+to an origin and scored on the period <code>horizon</code> periods after it; the
+origin then advances by <code>step</code>. No scored row is in its own training
+set or earlier than it, which is the design of a forecast. Periods are
+counted in the order of the distinct values of <code>time</code>, which must be a
+number, a date, or a factor whose levels are in the periods' order
+(text is refused: it sorts "10" before "2"). A period is scored only if
+it lies <code>horizon</code> periods after an origin: the periods before the first
+such one are not scored, nor, with <code>step</code> above one, those between and
+after. <code>k</code> is not used.</p></dd>
+
+
+</dl><p>The result's <code>new_unit</code> and <code>new_level</code> mark the scored rows whose unit, or
+whose value of a categorical variable of the model (a year dummy under
+<code>"rolling"</code>), is absent from the rows the fit was estimated on (the
+training rows without missing values in the model's variables). A
+categorical variable is a fixed-effects variable, a factor or character
+column, or a variable a formula wraps in <code><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor()</a></code>; other codings
+(<code><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut()</a></code>, <code><a href="https://rdrr.io/r/base/interaction.html" class="external-link">interaction()</a></code>) are not detected. Rows with a new level of a
+dummy-coded variable are scored by the reference-unit rule of <code><a href="score.html">score()</a></code>,
+and the print method gives the number of marked rows.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

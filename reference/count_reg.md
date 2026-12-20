@@ -200,11 +200,35 @@ or few-category design costs as many evaluations as it has distinct
 rows. `se = "robust"` and `"cluster"` add numerical scores at the same
 cost per parameter.
 
+The Poisson with unit dummies (`family = "poisson"` with `fe`) is fitted
+by iteratively reweighted least squares with a closed-form covariance,
+so it takes about the time of
+[`glm()`](https://rdrr.io/r/stats/glm.html).
+
+The estimates of a count equation do not exist when a covariate, or a
+combination of covariates, is zero on every row with a positive count
+and of one sign on rows with a zero count: the likelihood then rises as
+those rows' means go to zero (Santos Silva and Tenreyro 2010). The fit
+checks for this and warns, naming the terms, and `$separation` holds the
+separated rows of `data`. A fixed-effects unit with no positive count is
+the same case for its own dummy, whether or not it is the reference
+level; it is recorded in `$separation$unit_dummies` without a warning,
+and the other coefficients are unaffected. The log-likelihood reported
+for a fit with separated rows is its supremum, the value it approaches
+as those rows' means go to zero, so information criteria and
+likelihood-ratio tests remain defined; `$separation$converged` is
+`FALSE` if the check could not prove that it found every separated row.
+The check uses the rows with a positive weight and is not made for a
+zero-truncated fit, which has no zero counts. Counts above 1e8 are
+outside the means the families are fitted on and are refused.
+
 ## References
 
-King, G. and Roberts, M. E. (2015). How robust standard errors expose
-methodological problems they do not fix, and what to do about it.
-*Political Analysis*, 23(2), 159-179. Huang, A. (2017).
+Santos Silva, J. M. C. and Tenreyro, S. (2010). On the existence of the
+maximum likelihood estimates in Poisson regression. *Economics Letters*,
+107(2), 310-312. King, G. and Roberts, M. E. (2015). How robust standard
+errors expose methodological problems they do not fix, and what to do
+about it. *Political Analysis*, 23(2), 159-179. Huang, A. (2017).
 Mean-parametrized Conway–Maxwell–Poisson regression models for dispersed
 counts. *Statistical Modelling*, 17(6), 359-380. Winkelmann, R. (1995).
 Duration dependence and dispersion in count-data models. *Journal of
@@ -261,8 +285,8 @@ m
 #> alpha (gamma-count dispersion; > 1 underdispersed): 1.9406  [Var/Mean ~ 0.515]
 compare_models(poisson = count_reg(y ~ x, d, family = "poisson"), gammacount = m)
 #>            df    logLik      AIC      BIC logscore       rps truncated
-#> gammacount  3 -637.0878 1280.176 1292.150 1.592719 0.6721447     FALSE
-#> poisson     2 -661.4718 1326.944 1334.927 1.653679 0.6905665     FALSE
+#> gammacount  3 -637.0878 1280.176 1292.150 1.592719 0.6722020     FALSE
+#> poisson     2 -661.4718 1326.944 1334.927 1.653679 0.6909419     FALSE
 #>            separated
 #> gammacount     FALSE
 #> poisson        FALSE

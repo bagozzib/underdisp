@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">underdisp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,6 +34,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/underdisp.html">Getting started with underdisp</a></li>
+    <li><a class="dropdown-item" href="../articles/forecasting.html">Evaluating count forecasts</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -59,7 +60,7 @@
       <h1>Detecting and Modeling Underdispersed Counts</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/v0.2.1/vignettes/underdisp.Rmd" class="external-link"><code>vignettes/underdisp.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bagozzib/underdisp/blob/main/vignettes/underdisp.Rmd" class="external-link"><code>vignettes/underdisp.Rmd</code></a></small>
       <div class="d-none name"><code>underdisp.Rmd</code></div>
     </div>
 
@@ -392,11 +393,11 @@ it.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_dispersion.html">compare_dispersion</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">$</span><span class="va">table</span></span>
 <span><span class="co">#&gt;             df    logLik      AIC      BIC logscore       rps    zero_fit</span></span>
-<span><span class="co">#&gt; Poisson      2 -798.9009 1601.802 1609.785 1.997252 0.9855061 0.024243957</span></span>
-<span><span class="co">#&gt; NegBinomial  3 -798.9042 1603.808 1615.783 1.997261 0.9855095 0.024244780</span></span>
-<span><span class="co">#&gt; COM-Poisson  3 -772.0096 1550.019 1561.994 1.930024 0.9631112 0.009312565</span></span>
-<span><span class="co">#&gt; CPB          3 -769.7769 1545.554 1557.528 1.924442 0.9644026 0.010538425</span></span>
-<span><span class="co">#&gt; GEC          3 -769.7769 1545.554 1557.528 1.924442 0.9644021 0.010539387</span></span>
+<span><span class="co">#&gt; Poisson      2 -798.9009 1601.802 1609.785 1.997252 0.9855709 0.024243957</span></span>
+<span><span class="co">#&gt; NegBinomial  3 -798.9042 1603.808 1615.783 1.997261 0.9855744 0.024244780</span></span>
+<span><span class="co">#&gt; COM-Poisson  3 -772.0096 1550.019 1561.994 1.930024 0.9631160 0.009312565</span></span>
+<span><span class="co">#&gt; CPB          3 -769.7769 1545.554 1557.528 1.924442 0.9644088 0.010538425</span></span>
+<span><span class="co">#&gt; GEC          3 -769.7769 1545.554 1557.528 1.924442 0.9644083 0.010539387</span></span>
 <span><span class="co">#&gt;             converged</span></span>
 <span><span class="co">#&gt; Poisson          TRUE</span></span>
 <span><span class="co">#&gt; NegBinomial      TRUE</span></span>
@@ -441,13 +442,13 @@ them next to the CPB on one footing.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">compare_models</span>, <span class="va">fits</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             df    logLik      AIC      BIC logscore      rps truncated</span></span>
-<span><span class="co">#&gt; CPB          3 -297.1659 600.3318 609.3637 1.981106 1.018841     FALSE</span></span>
-<span><span class="co">#&gt; GenPoisson   3 -297.4525 600.9050 609.9369 1.983017 1.018599     FALSE</span></span>
-<span><span class="co">#&gt; GammaCount   3 -299.0185 604.0369 613.0688 1.993456 1.018395     FALSE</span></span>
-<span><span class="co">#&gt; COM-Poisson  3 -299.2068 604.4135 613.4454 1.994712 1.019137     FALSE</span></span>
-<span><span class="co">#&gt; DoublePois   3 -299.9026 605.8053 614.8372 1.999351 1.019015     FALSE</span></span>
-<span><span class="co">#&gt; Poisson      2 -305.3268 614.6535 620.6748 2.035512 1.029690     FALSE</span></span>
-<span><span class="co">#&gt; NB           3 -305.3268 616.6535 625.6854 2.035512 1.029691     FALSE</span></span>
+<span><span class="co">#&gt; CPB          3 -297.1659 600.3318 609.3637 1.981106 1.020038     FALSE</span></span>
+<span><span class="co">#&gt; GenPoisson   3 -297.4525 600.9050 609.9369 1.983017 1.019792     FALSE</span></span>
+<span><span class="co">#&gt; GammaCount   3 -299.0185 604.0369 613.0688 1.993456 1.019440     FALSE</span></span>
+<span><span class="co">#&gt; COM-Poisson  3 -299.2068 604.4135 613.4454 1.994712 1.020357     FALSE</span></span>
+<span><span class="co">#&gt; DoublePois   3 -299.9026 605.8053 614.8372 1.999351 1.020387     FALSE</span></span>
+<span><span class="co">#&gt; Poisson      2 -305.3268 614.6535 620.6748 2.035512 1.031961     FALSE</span></span>
+<span><span class="co">#&gt; NB           3 -305.3268 616.6535 625.6854 2.035512 1.031962     FALSE</span></span>
 <span><span class="co">#&gt;             separated</span></span>
 <span><span class="co">#&gt; CPB             FALSE</span></span>
 <span><span class="co">#&gt; GenPoisson      FALSE</span></span>
@@ -593,13 +594,11 @@ method, so the whole family plugs into <code>DHARMa</code>’s
 simulated-residual diagnostics.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate</a></span><span class="op">(</span><span class="va">h</span>, nsim <span class="op">=</span> <span class="fl">100</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">DHARMa</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/DHARMa/man/createDHARMa.html" class="external-link">createDHARMa</a></span><span class="op">(</span>simulatedResponse <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">sims</span><span class="op">)</span>,</span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">DHARMa</span><span class="fu">::</span><span class="fu"><a href="https://florianhartig.github.io/DHARMa/reference/createDHARMa.html" class="external-link">createDHARMa</a></span><span class="op">(</span>simulatedResponse <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">sims</span><span class="op">)</span>,</span>
 <span>                            observedResponse  <span class="op">=</span> <span class="va">dh</span><span class="op">$</span><span class="va">y</span>,</span>
 <span>                            fittedPredictedResponse <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span>,</span>
 <span>                            integerResponse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,</span></span>
-<span><span class="co">#&gt; : Fitting terminated with step failure - check results carefully</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code></pre></div>
 <p><img src="underdisp_files/figure-html/dharma-1.png" class="r-plt" alt="" width="576"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

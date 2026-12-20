@@ -8,17 +8,17 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/bagozzib/underdisp/blob/v0.2.1/inst/CITATION)
+[`inst/CITATION`](https://github.com/bagozzib/underdisp/blob/main/inst/CITATION)
 
 Bagozzi, B.E. (2026). underdisp: Diagnostics and Models for
-Underdispersed Count Data. R package version 0.2.1.
+Underdispersed Count Data. R package version 0.3.0.
 https://CRAN.R-project.org/package=underdisp
 
     @Manual{,
       title = {underdisp: Diagnostics and Models for Underdispersed Count Data},
       author = {Benjamin E. Bagozzi},
       year = {2026},
-      note = {R package version 0.2.1},
+      note = {R package version 0.3.0},
       url = {https://CRAN.R-project.org/package=underdisp},
     }
 

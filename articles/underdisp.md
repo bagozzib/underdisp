@@ -365,11 +365,11 @@ counts the held-out observations above it.
 
 compare_dispersion(y ~ x, data = d)$table
 #>             df    logLik      AIC      BIC logscore       rps    zero_fit
-#> Poisson      2 -798.9009 1601.802 1609.785 1.997252 0.9855061 0.024243957
-#> NegBinomial  3 -798.9042 1603.808 1615.783 1.997261 0.9855095 0.024244780
-#> COM-Poisson  3 -772.0096 1550.019 1561.994 1.930024 0.9631112 0.009312565
-#> CPB          3 -769.7769 1545.554 1557.528 1.924442 0.9644026 0.010538425
-#> GEC          3 -769.7769 1545.554 1557.528 1.924442 0.9644021 0.010539387
+#> Poisson      2 -798.9009 1601.802 1609.785 1.997252 0.9855709 0.024243957
+#> NegBinomial  3 -798.9042 1603.808 1615.783 1.997261 0.9855744 0.024244780
+#> COM-Poisson  3 -772.0096 1550.019 1561.994 1.930024 0.9631160 0.009312565
+#> CPB          3 -769.7769 1545.554 1557.528 1.924442 0.9644088 0.010538425
+#> GEC          3 -769.7769 1545.554 1557.528 1.924442 0.9644083 0.010539387
 #>             converged
 #> Poisson          TRUE
 #> NegBinomial      TRUE
@@ -416,13 +416,13 @@ fits <- list(
 )
 do.call(compare_models, fits)
 #>             df    logLik      AIC      BIC logscore      rps truncated
-#> CPB          3 -297.1659 600.3318 609.3637 1.981106 1.018841     FALSE
-#> GenPoisson   3 -297.4525 600.9050 609.9369 1.983017 1.018599     FALSE
-#> GammaCount   3 -299.0185 604.0369 613.0688 1.993456 1.018395     FALSE
-#> COM-Poisson  3 -299.2068 604.4135 613.4454 1.994712 1.019137     FALSE
-#> DoublePois   3 -299.9026 605.8053 614.8372 1.999351 1.019015     FALSE
-#> Poisson      2 -305.3268 614.6535 620.6748 2.035512 1.029690     FALSE
-#> NB           3 -305.3268 616.6535 625.6854 2.035512 1.029691     FALSE
+#> CPB          3 -297.1659 600.3318 609.3637 1.981106 1.020038     FALSE
+#> GenPoisson   3 -297.4525 600.9050 609.9369 1.983017 1.019792     FALSE
+#> GammaCount   3 -299.0185 604.0369 613.0688 1.993456 1.019440     FALSE
+#> COM-Poisson  3 -299.2068 604.4135 613.4454 1.994712 1.020357     FALSE
+#> DoublePois   3 -299.9026 605.8053 614.8372 1.999351 1.020387     FALSE
+#> Poisson      2 -305.3268 614.6535 620.6748 2.035512 1.031961     FALSE
+#> NB           3 -305.3268 616.6535 625.6854 2.035512 1.031962     FALSE
 #>             separated
 #> CPB             FALSE
 #> GenPoisson      FALSE
@@ -607,8 +607,6 @@ res <- DHARMa::createDHARMa(simulatedResponse = as.matrix(sims),
                             fittedPredictedResponse = fitted(h),
                             integerResponse = TRUE)
 plot(res)
-#> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
-#> : Fitting terminated with step failure - check results carefully
 ```
 
 ![](underdisp_files/figure-html/dharma-1.png)
